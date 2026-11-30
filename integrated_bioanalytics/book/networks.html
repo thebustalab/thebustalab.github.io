@@ -170,13 +170,13 @@ window.WEBR_CELL_CONFIG = { packages: ["dplyr","tidyr","ggplot2","readr"], datas
 <span><span class="op">)</span></span>
 <span><span class="co">## buildNetwork: every repeated node pair (A-&gt;B and B-&gt;A) had matching edge attributes, so the network is treated as undirected and 380 edges were collapsed to 190. Set directed = TRUE to keep both directions.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">net</span><span class="op">$</span><span class="va">nodes</span><span class="op">)</span></span>
-<span><span class="co">##                              x         y</span></span>
-<span><span class="co">## Devil_Mountain_Lake 0.35003138 0.3376264</span></span>
-<span><span class="co">## Imuruk_Lake         0.33204088 1.0000000</span></span>
-<span><span class="co">## Kuzitrin_Lake       0.20513109 0.6316610</span></span>
-<span><span class="co">## Lava_Lake           0.74078406 0.9314271</span></span>
-<span><span class="co">## North_Killeak_Lake  0.40450851 0.0000000</span></span>
-<span><span class="co">## White_Fish_Lake     0.01320601 0.2661430</span></span>
+<span><span class="co">##                               x          y</span></span>
+<span><span class="co">## Devil_Mountain_Lake 0.002877161 0.56904137</span></span>
+<span><span class="co">## Imuruk_Lake         0.130905007 0.72817176</span></span>
+<span><span class="co">## Kuzitrin_Lake       0.190748893 0.08256005</span></span>
+<span><span class="co">## Lava_Lake           0.731742195 0.58673776</span></span>
+<span><span class="co">## North_Killeak_Lake  1.000000000 0.00000000</span></span>
+<span><span class="co">## White_Fish_Lake     0.992161005 0.67375977</span></span>
 <span><span class="co">##                               node_name park</span></span>
 <span><span class="co">## Devil_Mountain_Lake Devil_Mountain_Lake BELA</span></span>
 <span><span class="co">## Imuruk_Lake                 Imuruk_Lake BELA</span></span>
@@ -185,20 +185,20 @@ window.WEBR_CELL_CONFIG = { packages: ["dplyr","tidyr","ggplot2","readr"], datas
 <span><span class="co">## North_Killeak_Lake   North_Killeak_Lake BELA</span></span>
 <span><span class="co">## White_Fish_Lake         White_Fish_Lake BELA</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">net</span><span class="op">$</span><span class="va">edges</span><span class="op">)</span></span>
-<span><span class="co">##           x         y          start_node       xend</span></span>
-<span><span class="co">## 1 0.3500314 0.3376264 Devil_Mountain_Lake 0.33204088</span></span>
-<span><span class="co">## 2 0.3500314 0.3376264 Devil_Mountain_Lake 0.20513109</span></span>
-<span><span class="co">## 3 0.3500314 0.3376264 Devil_Mountain_Lake 0.74078406</span></span>
-<span><span class="co">## 4 0.3500314 0.3376264 Devil_Mountain_Lake 0.40450851</span></span>
-<span><span class="co">## 5 0.3500314 0.3376264 Devil_Mountain_Lake 0.01320601</span></span>
-<span><span class="co">## 6 0.3500314 0.3376264 Devil_Mountain_Lake 0.80138062</span></span>
-<span><span class="co">##        yend           end_node similarity</span></span>
-<span><span class="co">## 1 1.0000000        Imuruk_Lake  21.403954</span></span>
-<span><span class="co">## 2 0.6316610      Kuzitrin_Lake  37.549555</span></span>
-<span><span class="co">## 3 0.9314271          Lava_Lake  22.717833</span></span>
-<span><span class="co">## 4 0.0000000 North_Killeak_Lake   9.342952</span></span>
-<span><span class="co">## 5 0.2661430    White_Fish_Lake  13.719374</span></span>
-<span><span class="co">## 6 0.3801517       Iniakuk_Lake  19.539621</span></span></code></pre></div>
+<span><span class="co">##             x         y          start_node      xend</span></span>
+<span><span class="co">## 1 0.002877161 0.5690414 Devil_Mountain_Lake 0.1309050</span></span>
+<span><span class="co">## 2 0.002877161 0.5690414 Devil_Mountain_Lake 0.1907489</span></span>
+<span><span class="co">## 3 0.002877161 0.5690414 Devil_Mountain_Lake 0.7317422</span></span>
+<span><span class="co">## 4 0.002877161 0.5690414 Devil_Mountain_Lake 1.0000000</span></span>
+<span><span class="co">## 5 0.002877161 0.5690414 Devil_Mountain_Lake 0.9921610</span></span>
+<span><span class="co">## 6 0.002877161 0.5690414 Devil_Mountain_Lake 0.6675084</span></span>
+<span><span class="co">##         yend           end_node similarity</span></span>
+<span><span class="co">## 1 0.72817176        Imuruk_Lake  21.403954</span></span>
+<span><span class="co">## 2 0.08256005      Kuzitrin_Lake  37.549555</span></span>
+<span><span class="co">## 3 0.58673776          Lava_Lake  22.717833</span></span>
+<span><span class="co">## 4 0.00000000 North_Killeak_Lake   9.342952</span></span>
+<span><span class="co">## 5 0.67375977    White_Fish_Lake  13.719374</span></span>
+<span><span class="co">## 6 0.82172228       Iniakuk_Lake  19.539621</span></span></code></pre></div>
 <p>These outputs are easy to plot with! <code><a href="https://rdrr.io/pkg/phylochemistry/man/buildNetwork.html">buildNetwork()</a></code> returns node and edge coordinates from a force-directed layout, ready for ggplot. Edges are drawn with <code><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment()</a></code>, nodes with <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point()</a></code>. For <code><a href="https://rdrr.io/pkg/phylochemistry/man/buildNetwork.html">buildNetwork()</a></code>, the <code>edgelist</code> should have node names in columns 1 and 2 (<code>lake_sample_1</code>, <code>lake_sample_2</code> here). If a third column is present it is treated as the edge weight, and any additional columns are carried through as edge attributes. <code>node_attributes</code> is joined onto the nodes so they can be colored by something already known about the samples.</p>
 <div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -222,8 +222,8 @@ window.WEBR_CELL_CONFIG = { packages: ["dplyr","tidyr","ggplot2","readr"], datas
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_void</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
-<span style="display:block;" id="fig:unnamed-chunk-298"></span>
-<img src="index_files/figure-html/unnamed-chunk-298-1.png" alt="A similarity network of Alaskan lakes drawn with no threshold. Each point is one of twenty lakes, positioned by a force-directed layout, with fill color showing which of three national parks the lake sits in. Each line is an edge joining a pair of lakes, with line width and opacity both encoding similarity, calculated as 1 / (1 + scaled euclidean distance). Because no threshold has been applied, every pair of lakes is joined, which produces the 'hairball' seen here. Node positions carry no information. Data are from the 'alaska_lake_data' dataset used in UMD CHEM5725." width="100%"><p class="caption">
+<span style="display:block;" id="fig:unnamed-chunk-296"></span>
+<img src="index_files/figure-html/unnamed-chunk-296-1.png" alt="A similarity network of Alaskan lakes drawn with no threshold. Each point is one of twenty lakes, positioned by a force-directed layout, with fill color showing which of three national parks the lake sits in. Each line is an edge joining a pair of lakes, with line width and opacity both encoding similarity, calculated as 1 / (1 + scaled euclidean distance). Because no threshold has been applied, every pair of lakes is joined, which produces the 'hairball' seen here. Node positions carry no information. Data are from the 'alaska_lake_data' dataset used in UMD CHEM5725." width="100%"><p class="caption">
 A similarity network of Alaskan lakes drawn with no threshold. Each point is one of twenty lakes, positioned by a force-directed layout, with fill color showing which of three national parks the lake sits in. Each line is an edge joining a pair of lakes, with line width and opacity both encoding similarity, calculated as 1 / (1 + scaled euclidean distance). Because no threshold has been applied, every pair of lakes is joined, which produces the ‘hairball’ seen here. Node positions carry no information. Data are from the ‘alaska_lake_data’ dataset used in UMD CHEM5725.
 </p>
 </div>
@@ -284,8 +284,8 @@ A similarity network of Alaskan lakes drawn with no threshold. Each point is one
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_void</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
-<span style="display:block;" id="fig:unnamed-chunk-300"></span>
-<img src="index_files/figure-html/unnamed-chunk-300-1.png" alt="The same similarity network drawn at four similarity thresholds. Each panel shows the twenty Alaskan lakes as points, colored by park, joined by an edge only where the similarity between that pair exceeds the threshold given above the panel (10, 20, 25 and 30, left to right). Line width and opacity encode similarity. Raising the threshold removes weak edges and eventually breaks the network into separate pieces, so the structure you see is a consequence of a chosen threshold rather than a property of the lakes. Data are from the 'alaska_lake_data' dataset used in UMD CHEM5725." width="100%"><p class="caption">
+<span style="display:block;" id="fig:unnamed-chunk-298"></span>
+<img src="index_files/figure-html/unnamed-chunk-298-1.png" alt="The same similarity network drawn at four similarity thresholds. Each panel shows the twenty Alaskan lakes as points, colored by park, joined by an edge only where the similarity between that pair exceeds the threshold given above the panel (10, 20, 25 and 30, left to right). Line width and opacity encode similarity. Raising the threshold removes weak edges and eventually breaks the network into separate pieces, so the structure you see is a consequence of a chosen threshold rather than a property of the lakes. Data are from the 'alaska_lake_data' dataset used in UMD CHEM5725." width="100%"><p class="caption">
 The same similarity network drawn at four similarity thresholds. Each panel shows the twenty Alaskan lakes as points, colored by park, joined by an edge only where the similarity between that pair exceeds the threshold given above the panel (10, 20, 25 and 30, left to right). Line width and opacity encode similarity. Raising the threshold removes weak edges and eventually breaks the network into separate pieces, so the structure you see is a consequence of a chosen threshold rather than a property of the lakes. Data are from the ‘alaska_lake_data’ dataset used in UMD CHEM5725.
 </p>
 </div>
@@ -414,8 +414,8 @@ Self-check: what happens if you use raw distance as the edge weight instead of i
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_void</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
-<span style="display:block;" id="fig:unnamed-chunk-303"></span>
-<img src="index_files/figure-html/unnamed-chunk-303-1.png" alt="An interaction network of US passenger air travel. Each point is one of twenty-nine airports, labeled with its city and state and positioned by a force-directed layout. Each line is a route on which passengers were recorded flying, with line width and opacity both encoding the number of passengers. Node positions carry no geographic information; the only content of the figure is which airports are joined to which. Data are the simulated 'passenger_flows' and 'us_airports' datasets used in UMD CHEM5725." width="100%"><p class="caption">
+<span style="display:block;" id="fig:unnamed-chunk-301"></span>
+<img src="index_files/figure-html/unnamed-chunk-301-1.png" alt="An interaction network of US passenger air travel. Each point is one of twenty-nine airports, labeled with its city and state and positioned by a force-directed layout. Each line is a route on which passengers were recorded flying, with line width and opacity both encoding the number of passengers. Node positions carry no geographic information; the only content of the figure is which airports are joined to which. Data are the simulated 'passenger_flows' and 'us_airports' datasets used in UMD CHEM5725." width="100%"><p class="caption">
 An interaction network of US passenger air travel. Each point is one of twenty-nine airports, labeled with its city and state and positioned by a force-directed layout. Each line is a route on which passengers were recorded flying, with line width and opacity both encoding the number of passengers. Node positions carry no geographic information; the only content of the figure is which airports are joined to which. Data are the simulated ‘passenger_flows’ and ‘us_airports’ datasets used in UMD CHEM5725.
 </p>
 </div>
@@ -599,8 +599,8 @@ Self-check: what is the difference between a node’s degree and its strength?
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_void</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
-<span style="display:block;" id="fig:unnamed-chunk-308"></span>
-<img src="index_files/figure-html/unnamed-chunk-308-1.png" alt="What happens to the air travel network when a single airport is removed. Each panel shows the network rebuilt after dropping every route touching one airport, with points for the remaining airports and lines for the remaining routes; line width and opacity encode passenger numbers, and the strip above each panel names the airport that was removed. Left: Atlanta, the busiest airport in the data, has been removed, and the remaining airports are all still joined to one another. Right: Ketchikan, which ranks 27th of 29 by passenger volume, has been removed, and the network has fallen into two separate pieces, the smaller of which is the seven Alaskan airports. Data are the simulated 'passenger_flows' and 'us_airports' datasets used in UMD CHEM5725." width="100%"><p class="caption">
+<span style="display:block;" id="fig:unnamed-chunk-306"></span>
+<img src="index_files/figure-html/unnamed-chunk-306-1.png" alt="What happens to the air travel network when a single airport is removed. Each panel shows the network rebuilt after dropping every route touching one airport, with points for the remaining airports and lines for the remaining routes; line width and opacity encode passenger numbers, and the strip above each panel names the airport that was removed. Left: Atlanta, the busiest airport in the data, has been removed, and the remaining airports are all still joined to one another. Right: Ketchikan, which ranks 27th of 29 by passenger volume, has been removed, and the network has fallen into two separate pieces, the smaller of which is the seven Alaskan airports. Data are the simulated 'passenger_flows' and 'us_airports' datasets used in UMD CHEM5725." width="100%"><p class="caption">
 What happens to the air travel network when a single airport is removed. Each panel shows the network rebuilt after dropping every route touching one airport, with points for the remaining airports and lines for the remaining routes; line width and opacity encode passenger numbers, and the strip above each panel names the airport that was removed. Left: Atlanta, the busiest airport in the data, has been removed, and the remaining airports are all still joined to one another. Right: Ketchikan, which ranks 27th of 29 by passenger volume, has been removed, and the network has fallen into two separate pieces, the smaller of which is the seven Alaskan airports. Data are the simulated ‘passenger_flows’ and ‘us_airports’ datasets used in UMD CHEM5725.
 </p>
 </div>
@@ -665,7 +665,7 @@ Self-check: a colleague ranks these airports by passenger volume and proposes pr
 <p><a href="https://thebustalab.github.io/integrated_bioanalytics/summary_sheets/7_networks.pdf" class="summary-pdf" target="_blank">Download this summary as a one-page PDF</a></p>
 <div class="summary-top">
 <div class="figure" style="text-align: center">
-<span style="display:block;" id="fig:unnamed-chunk-309"></span>
+<span style="display:block;" id="fig:unnamed-chunk-307"></span>
 <img src="https://thebustalab.github.io/integrated_bioanalytics/images/7_networks_flowchart.png" alt="Choosing a kind of network. This decision flowchart starts from what a reader should learn from an edge and ends at the kind of network to build, with the buildNetwork setting or the preparation steps that go with it. Yellow boxes are questions about the data and green boxes are recommended networks." width="100%"><p class="caption">
 Choosing a kind of network. This decision flowchart starts from what a reader should learn from an edge and ends at the kind of network to build, with the buildNetwork setting or the preparation steps that go with it. Yellow boxes are questions about the data and green boxes are recommended networks.
 </p>

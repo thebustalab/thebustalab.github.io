@@ -836,22 +836,7 @@ This dataset contains detailed information on various hop varieties used in brew
 
 ## Updating R and R Packages {-}
 
-Close RStudio, open the plain R GUI, then run the following:
-
-On Mac:
-
-```{r, eval = FALSE}
-install.packages('remotes') #assuming it is not remotes installed
-remotes::install_github('andreacirilloac/updateR')
-updateR::updateR()
-```
-
-On PC:
-
-```{r, eval = FALSE}
-install.packages("installr")
-installr::updateR()
-```
+Checking and updating your version of R is covered in the installation chapter under *checking your R version*, and updating the course package under *keeping phylochemistry up to date*.
 
 ## ordering {-}
 

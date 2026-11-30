@@ -20,6 +20,18 @@ We will use \<this notation\> quite a bit. It indicates a place where you should
 
 If you have trouble installing R please google "Install R Mac" or "Install R PC" and follow one the many video tutorials out there. If you have tried this and are still having trouble, please contact me.
 
+### checking your R version {-}
+
+If R is already on your computer, check its version before going any further. The course package is built for R 4.5 and newer, and on an older R the installation will try to build it from scratch and usually fail. Open R or RStudio and type this into the console:
+
+```{r, eval = FALSE}
+R.version.string
+```
+
+R answers with a line such as `"R version 4.5.1 (2025-06-13)"`. If the number after "R version" is 4.5 or higher, you are ready for RStudio. If it is lower, update R by installing the newest version over the top of the old one: close RStudio, then follow steps 1 to 4 above. On a Mac the new version replaces the old one. On Windows it is installed alongside, and RStudio uses the newest version automatically. Windows users can instead update from inside R: open the plain R program (not RStudio) and run `install.packages("installr")` and then `installr::updateR()`.
+
+Each version of R keeps its own set of packages, so after updating R you need to install the course packages again (see the phylochemistry section below). Run `R.version.string` once more to confirm the update worked.
+
 ## RStudio {-}
 
 Once we install R, we can install RStudio, which is essentially a convenient way of interacting with R. Some people do not like RStudio and prefer to interact with R directly. This is fine, but many beginning R users find RStudio helpful, so I recommend it. Follow these steps to install RStudio:
@@ -126,6 +138,24 @@ If you are in the Busta Lab, also install the lab package once, then load it in 
 install.packages("bustalab", repos = c("https://thebustalab.r-universe.dev", BiocManager::repositories()))
 library(bustalab)
 ```
+
+### keeping phylochemistry up to date {-}
+
+The course package gets new functions and fixes during the semester. When a newer version is available, loading it prints a short message such as:
+
+```
+A newer version is available: phylochemistry 1.0.4 (you have 1.0.3). To update, run: updatePhylochemistry()
+```
+
+When you see it, type the command it names:
+
+```{r, eval = FALSE}
+updatePhylochemistry()
+```
+
+This installs the newest phylochemistry, along with bustalab if you have it. Then restart R (in RStudio: Session > Restart R) and run `library(phylochemistry)` again, since a package that is already loaded cannot be swapped for the new one. R checks for updates at most once a day and stays silent when you are offline. If the update fails on Windows, restart R and run `phylochemistry::updatePhylochemistry()` before loading the package.
+
+If you installed phylochemistry before this message existed (any version before 1.0.1), or if you used the older `source("https://thebustalab.github.io/phylochemistry/phylochemistry.R")` line, your copy will never show the message. Update it once by running the `install.packages(c("tidyverse", "phylochemistry"), ...)` line above again: that line always installs the newest version. You can check which version you have with `packageVersion("phylochemistry")`.
 
 <!-- end -->
 
