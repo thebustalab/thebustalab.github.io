@@ -69,12 +69,12 @@ fig:unnamed-chunk-617
 fig:unnamed-chunk-622
 fig:unnamed-chunk-626
 fig:unnamed-chunk-630
-fig:unnamed-chunk-673
+fig:unnamed-chunk-671
+fig:unnamed-chunk-672
 fig:unnamed-chunk-674
-fig:unnamed-chunk-676
-fig:unnamed-chunk-699
-fig:unnamed-chunk-738
-fig:unnamed-chunk-769
+fig:unnamed-chunk-697
+fig:unnamed-chunk-736
+fig:unnamed-chunk-767
 fig:unnamed-chunk-32
 part-data-visualization
 part-exploratory-analysis
