@@ -21,25 +21,15 @@ A coding agent, which is what assisted with creating the escape rooms linked in 
 
 ## AI use impacts {-}
 
-The data explorer below puts AI use on the same scale as everyday activities. The tabs switch between carbon dioxide equivalents (CO2e, in kilograms) and water (in liters), **Log scale** spaces the axis by powers of ten, and clicking a row lists its sources. Orange rows come from this course and purple rows are AI and data centers beyond it. Each bar spans a low and a high estimate and the tick marks a central value. A wide bar means the answer depends on details that are unclear or difficult to calculate.
+The data explorer below puts AI use on the same scale as everyday and laboratory activities. It opens on ten activities per tab, each rescaled to an amount of similar size so they can share an ordinary (linear) axis: one escape room rather than all of them, a one-way flight, a fume hood for a week rather than a year, and AI use in the tens of thousands. The tabs switch between carbon dioxide equivalents (CO2e, in kilograms) and water consumed (in liters), rows are ordered by their central estimate, and clicking a row shows how it was rescaled and lists its sources. Each bar spans a low and a high estimate and the tick marks a central value. A wide bar means the answer depends on details that are unclear or difficult to calculate. **All activities** switches to the full data set in its original units, where **Log scale** spaces the axis by powers of ten, orange rows come from this course, and purple rows are AI and data centers beyond it.
 
-<iframe src="/integrated_bioanalytics/impact_explorer.html" title="Impact Explorer" style="width:100%;height:1000px;border:0;" loading="lazy"></iframe>
+<iframe src="/integrated_bioanalytics/impact_explorer.html?view=compare" title="Impact Explorer" style="width:100%;height:820px;border:0;" loading="lazy"></iframe>
 
 To me, three things stand out:
 
 - **One person's chat use is small.** A hundred chatbot prompts come to about 0.01 to 0.13 kg CO2e, less than a single clothes-dryer cycle (about 0.9 kg). A 1/3-lb hamburger is about 15 kg for beef from beef herds (about 5 kg from dairy herds), and a return flight from Duluth to Los Angeles about 600 kg CO2e (500 to 700, by Google Flights' estimate).
-- **Coding agent work is more impactful.** One average agent session from building the rooms is about 0.23 kg, as much as roughly 1,400 prompts, and months of sessions add up (see below).
-- **The biggest rows run without anyone deciding to run them.** A laboratory fume hood pulls heated air out through the roof around the clock. In a Duluth winter one hood comes to about 19 metric tons of CO2e a year (9 to 25 tons depending on the hood), more than one American's yearly CO2. I’m not arguing against fume hoods: they exist for an essential purpose, safety. My point is proportion. A pre-1950 house (like the one I live in) heated with gas through a Duluth winter is about 4.5 tons, and a -80 °C freezer 0.8 to 3 tons.
-
-The explorer needs a log scale because its rows span more than ten powers of ten. The two charts below use an ordinary (linear) axis instead, by rescaling each row to an amount of similar size: one escape room rather than all of them, a one-way flight, a fume hood for a week rather than a year, and AI use in the tens of thousands. Each value is the explorer's figure multiplied by the amount named, so it can be checked against the explorer above. Rows are ordered by their central estimate, and each bar spans the low and high estimates.
-
-```{r fig.align='center', echo=FALSE, out.width = "100%", fig.cap = "Building one escape room, in kilograms of CO2e, beside everyday and laboratory activities rescaled to a similar size. Dots mark central estimates and bars span low to high estimates."}
-knitr:::include_graphics('https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_compare_co2.png', dpi = NA)
-```
-
-```{r fig.align='center', echo=FALSE, out.width = "100%", fig.cap = "Building one escape room, in liters of water consumed, beside everyday and laboratory activities rescaled to a similar size. Dots mark central estimates and bars span low to high estimates."}
-knitr:::include_graphics('https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_compare_water.png', dpi = NA)
-```
+- **Coding-agent work is heavier (escape room builds).** One average agent session from building the rooms is about 0.23 kg, as much as roughly 1,400 prompts, and months of sessions add up (see below).
+- **The biggest impacts run largely without anyone deciding to run them.** A laboratory fume hood pulls heated air out through the roof around the clock. In a Duluth winter one hood comes to about 19 metric tons of CO2e a year (9 to 25 tons depending on the hood), more than one American's yearly CO2. I’m not arguing against fume hoods: they exist for an essential purpose, safety. My point is proportion. A pre-1950 house (like the one I live in) heated with gas through a Duluth winter is about 4.5 tons, and a -80 °C freezer 0.8 to 3 tons.
 
 #### concept check {-}
 
@@ -93,56 +83,47 @@ On the water tab, we can see a highly similar pattern to the one we saw for carb
 
 Each escape room in this book went through the steps below. Coding agents did most of the writing and checking, an image model and a video model made the art, and I chose or approved the work at every step marked *I review*. Nearly every step adds to one file per scenario, `scenario.json`, which grows from a one-paragraph escape into the complete game the player engine reads.
 
+<!-- erflow:start (generated by teaching/CHEM5725/ai_climate_deck/flow_steps.py; edit there) -->
 <style>
-.erflow{font-size:0.92em;line-height:1.35;margin:1.2em 0;}
-.erflow .legend{display:flex;flex-wrap:wrap;gap:.5em;margin-bottom:.8em;}
-.erflow .tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.8em;font-weight:600;margin:2px 3px 2px 0;white-space:nowrap;}
-.erflow .t-agent{background:#e3eefa;color:#1f4f82;}
-.erflow .t-model{background:#fbe6d4;color:#8a4310;}
-.erflow .t-check{background:#ececec;color:#333;}
-.erflow .t-me{background:#dcefd9;color:#245d1f;border:1px solid #6aa862;}
-.erflow .phase{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.8em;color:#8c8c8c;margin:1.1em 0 .35em;}
-.erflow .step{display:flex;gap:.7em;border:1px solid #8c8c8c;border-left:6px solid var(--c);border-radius:6px;padding:.55em .75em;background:rgba(128,128,128,.06);}
-.erflow .num{flex:0 0 1.8em;height:1.8em;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;}
-.erflow .body b.title{font-size:1.05em;}
-.erflow .body p{margin:.2em 0;}
-.erflow .arrow{text-align:center;color:#888;font-size:1.2em;line-height:1.1;margin:.1em 0;}
-.erflow .aside{border:1px dashed #999;border-radius:6px;padding:.5em .75em;margin:.4em 0 .4em 2.6em;font-size:.95em;}
-.erflow .pano{position:relative;margin:.5em 0 2.1em;}
+.erflow{font-size:0.82em;line-height:1.3;margin:1em 0;}
+.erflow .legend{display:flex;flex-wrap:wrap;gap:.35em;margin-bottom:.6em;align-items:center;}
+.erflow .tag{display:inline-block;border-radius:4px;padding:0 5px;font-size:.82em;font-weight:600;margin:1px 2px 1px 0;white-space:nowrap;}
+.erflow .t-me{border:1px solid #6aa862;}
+.erflow .ph{display:inline-block;border-radius:4px;padding:0 6px;font-size:.82em;font-weight:700;color:#fff;}
+.erflow .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.45em;}
+@media (max-width:720px){.erflow .grid{grid-template-columns:repeat(2,1fr);}}
+.erflow .step{border:1px solid #8c8c8c;border-top:5px solid var(--c);border-radius:6px;padding:.4em .5em;background:rgba(128,128,128,.06);display:flex;flex-direction:column;}
+.erflow .step .head{display:flex;gap:.4em;align-items:flex-start;font-weight:700;margin-bottom:.2em;}
+.erflow .num{flex:0 0 1.5em;height:1.5em;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9em;}
+.erflow .step p{margin:0 0 .3em;flex:1;}
+.erflow .aside{border:1px dashed #999;border-radius:6px;padding:.4em .5em;}
+.erflow .aside p{margin:0 0 .3em;}
+.erflow .pano{position:relative;margin:1em 0 1.9em;}
 .erflow .pano img{width:100%;display:block;border-radius:4px;}
 .erflow .pano .pos{position:absolute;top:0;bottom:-1.4em;width:0;border-left:2px dashed rgba(255,255,255,.85);}
-.erflow .pano .pos span{position:absolute;bottom:0;transform:translateX(-50%);font-size:.72em;white-space:nowrap;background:#333;color:#fff;padding:0 4px;border-radius:3px;}
+.erflow .pano .pos span{position:absolute;bottom:0;transform:translateX(-50%);font-size:.85em;white-space:nowrap;background:#333;color:#fff;padding:0 4px;border-radius:3px;}
+.erflow .cap{font-size:1.05em;}
 </style>
 <div class="erflow">
-<div class="legend"><span class="tag t-agent">coding agent</span><span class="tag t-model">image or video model</span><span class="tag t-check">automated check</span><span class="tag t-me">I review</span></div>
-<div class="phase">Design: what the room teaches and where it happens</div>
-<div class="step" style="--c:#d9822b"><div class="num">1</div><div class="body"><b class="title">Pick the chapter and the technique</b><p>Each chapter gets a pair of rooms. The first test is practical: can the technique run in R inside a web browser (WebR)?</p><span class="tag t-agent">coding agent</span><span class="tag t-me">I review</span></div></div>
-<div class="arrow">&#9660;</div>
-<div class="step" style="--c:#d9822b"><div class="num">2</div><div class="body"><b class="title">Lock the escape</b><p>Check the inventories (below) so a new room does not repeat a setting, mood, way of traveling or puzzle, then write the final escape in exact detail before any puzzle exists. Everything later has to lead to it.</p><span class="tag t-agent">coding agent</span><span class="tag t-me">I review</span> <i>(I rewrite the escape until it is right)</i></div></div>
-<div class="aside"><b>The inventories.</b> Five running lists shared by every scenario: settings already used or still free, light and mood palettes, travel mechanics (16 so far), puzzle mechanics and the engine work each needs, and a backlog of premises. Each new scenario records what it claims. A sixth, generated file lists every scenario's id and build status.</div>
-<div class="arrow">&#9660;</div>
-<div class="step" style="--c:#d9822b"><div class="num">3</div><div class="body"><b class="title">Build the puzzle ladder</b><p>The analyses must escalate one move at a time. Every answer is re-derived from the dataset: the exact value, a single clear winner, and at least six wrong options drawn from the data itself. When real data will not give clean puzzles, the dataset is re-engineered.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">answer checks</span><span class="tag t-me">I review</span></div></div>
-<div class="arrow">&#9660;</div>
-<div class="step" style="--c:#d9822b"><div class="num">4</div><div class="body"><b class="title">Write the blueprint</b><p>A one-line story, the stakes, a clock, and one story beat for each puzzle. The agent proposes options and I choose.</p><span class="tag t-agent">coding agent</span><span class="tag t-me">I review</span></div></div>
-<div class="arrow">&#9660;</div>
-<div class="step" style="--c:#d9822b"><div class="num">5</div><div class="body"><b class="title">Research the place and build the world</b><p>Research the real place, build a grey block model of the whole world, and paint aerial views of it, with an automated critic that flags and repairs bad paintings. I pick the master aerial, accept the world's look, and approve the opening text.</p><span class="tag t-agent">coding agent</span><span class="tag t-model">image model</span><span class="tag t-check">critic pass</span><span class="tag t-me">I review</span></div></div>
-<div class="aside"><b>Theme-park research.</b> First find what is really at the place, then ask what a theme park of that place would contain. The rule: every room should be somewhere a person would want to stand. The real place is also mined for doors, gates and ways to travel.</div>
-<div class="arrow">&#9660;</div>
-<div class="step" style="--c:#d9822b"><div class="num">6</div><div class="body"><b class="title">Lay out the rooms</b><p>Place each room as a viewpoint in the world, decide what each connection physically is (a door, a bridge, a lift), make every lock a visible object, and prove that no player can get stranded.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">no-strand proof</span><span class="tag t-me">I review</span></div></div>
-<div class="phase">Specification: everything written down before any art</div>
-<div class="step" style="--c:#5b9bd5"><div class="num">7</div><div class="body"><b class="title">Write a scene spec for each room</b><p>Each 360° room is described as a list of elements, each placed at one of seven positions around the viewer (below). A panel of five AI reviewers can reject a spec: rooms too alike, physics that does not work, connections that do not match, the wrong format, or too many clues. A final preflight check must pass before any art is made.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">five AI reviewers</span><span class="tag t-check">preflight</span></div></div>
+<div class="legend"><span class="ph" style="background:#d9822b">Design</span><span class="ph" style="background:#5b9bd5">Specification</span><span class="ph" style="background:#7fb77e">Art</span><span class="ph" style="background:#8e7cc3">Finish and ship</span>&nbsp;<span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-model" style="background:#fbe6d4;color:#8a4310">image or video model</span><span class="tag t-check" style="background:#ececec;color:#333333">automated check</span><span class="tag t-me" style="background:#dcefd9;color:#245d1f">I review</span></div>
+<div class="grid">
+<div class="step" style="--c:#d9822b"><div class="head"><span class="num">1</span><span>Pick the chapter</span></div><p>Each chapter gets a pair of rooms. The first question: can the technique run in R inside a web browser (WebR)?</p><div><span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-me" style="background:#dcefd9;color:#245d1f">I review</span></div></div>
+<div class="step" style="--c:#d9822b"><div class="head"><span class="num">2</span><span>Lock the escape</span></div><p>Check the inventories so the room repeats no setting, mood, way of traveling or puzzle, then write the final escape in exact detail before any puzzle exists.</p><p><b>The inventories.</b> Five lists shared by every scenario: settings, light and mood, travel mechanics, puzzle mechanics, and premise ideas.</p><div><span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-me" style="background:#dcefd9;color:#245d1f">I review: I rewrite it</span></div></div>
+<div class="step" style="--c:#d9822b"><div class="head"><span class="num">3</span><span>Build the puzzle ladder</span></div><p>The analyses escalate one move at a time. Each answer is re-derived from the data: the exact value, one clear winner, and six or more wrong options from the data.</p><div><span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-check" style="background:#ececec;color:#333333">answer checks</span><span class="tag t-me" style="background:#dcefd9;color:#245d1f">I review</span></div></div>
+<div class="step" style="--c:#d9822b"><div class="head"><span class="num">4</span><span>Write the blueprint</span></div><p>A one-line story, the stakes, a clock, and one story beat for each puzzle.</p><div><span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-me" style="background:#dcefd9;color:#245d1f">I review</span></div></div>
+<div class="step" style="--c:#d9822b"><div class="head"><span class="num">5</span><span>Research the place, build the world</span></div><p>Theme-park research, a grey block model of the whole world, then painted aerials.</p><div><span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-model" style="background:#fbe6d4;color:#8a4310">image model</span><span class="tag t-check" style="background:#ececec;color:#333333">critic</span><span class="tag t-me" style="background:#dcefd9;color:#245d1f">I review</span></div></div>
+<div class="step" style="--c:#d9822b"><div class="head"><span class="num">6</span><span>Lay out the rooms</span></div><p>Each room is a viewpoint in the world, each connection a real door, bridge or lift, and each lock a visible object. A proof checks that no player can be stranded.</p><div><span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-check" style="background:#ececec;color:#333333">no-strand proof</span><span class="tag t-me" style="background:#dcefd9;color:#245d1f">I review</span></div></div>
+<div class="step" style="--c:#5b9bd5"><div class="head"><span class="num">7</span><span>Write a scene spec for each room</span></div><p>Each 360&deg; room is a list of elements placed at seven positions around the viewer (panorama below).</p><div><span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-check" style="background:#ececec;color:#333333">5 AI reviewers</span><span class="tag t-check" style="background:#ececec;color:#333333">preflight</span></div></div>
+<div class="step" style="--c:#5b9bd5"><div class="head"><span class="num">8</span><span>Write the puzzle text</span></div><p>Every prompt, answer option, hint and feedback message.</p><div><span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-check" style="background:#ececec;color:#333333">cold-reader test</span></div></div>
+<div class="step" style="--c:#7fb77e"><div class="head"><span class="num">9</span><span>Paint, check and animate</span></div><p>An image model (gpt-image) paints a 3072 &times; 1024 panorama. Checks: walkable, no seam, correct projection, every object shown. A video model on the Busta lab's DGX makes a looping clip.</p><div><span class="tag t-model" style="background:#fbe6d4;color:#8a4310">image model</span><span class="tag t-model" style="background:#fbe6d4;color:#8a4310">video model</span><span class="tag t-check" style="background:#ececec;color:#333333">4 checks</span><span class="tag t-me" style="background:#dcefd9;color:#245d1f">I review every one</span></div></div>
+<div class="step" style="--c:#8e7cc3"><div class="head"><span class="num">10</span><span>Close out</span></div><p>Sounds and music, doors, the debrief, and the key that grades completion codes.</p><div><span class="tag t-agent" style="background:#e3eefa;color:#1f4f82">coding agent</span><span class="tag t-check" style="background:#ececec;color:#333333">test suites</span><span class="tag t-me" style="background:#dcefd9;color:#245d1f">I review</span></div></div>
+<div class="step" style="--c:#8e7cc3"><div class="head"><span class="num">11</span><span>Publish and play</span></div><p>Plain files on GitHub Pages, no game server. A JavaScript player shows the rooms, WebR runs real R, and escaping writes a completion code into a PDF for Canvas.</p><div></div></div>
+</div>
 <div class="pano"><img src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_harvest_panorama.jpg" alt="The stack yard panorama from the Harvest scenario, unrolled, with the seven scene-spec positions marked">
 <div class="pos" style="left:8%"><span>far left</span></div><div class="pos" style="left:20%"><span>to the left</span></div><div class="pos" style="left:36%"><span>just left of center</span></div><div class="pos" style="left:50%"><span>dead ahead</span></div><div class="pos" style="left:64%"><span>just right of center</span></div><div class="pos" style="left:80%"><span>to the right</span></div><div class="pos" style="left:92%"><span>far right</span></div></div>
-<div class="aside"><b>The seven positions,</b> shown on the finished stack yard from the Harvest scenario, unrolled flat. Its spec begins: <i>"the gravel stack yard of an English experimental farm at harvest, among tall thatched corn ricks..."</i> The left and right edges are the same line, directly behind the viewer, so the spec keeps that seam on calm background.</div>
-<div class="arrow">&#9660;</div>
-<div class="step" style="--c:#5b9bd5"><div class="num">8</div><div class="body"><b class="title">Write the puzzle text</b><p>Every prompt, answer option, hint and feedback message, written before the art and tested by a "cold reader" who has not seen the design.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">cold-reader test</span></div></div>
-<div class="phase">Art: from words to a 360° scene</div>
-<div class="step" style="--c:#7fb77e"><div class="num">9</div><div class="body"><b class="title">Paint, check and animate each room</b><p>An image model (OpenAI's gpt-image) paints each room as a 3072 &times; 1024 panorama from its spec. Automated checks then test that the room is walkable, that the panorama wraps around with no visible seam, that the projection is right (judged by a small AI model), and that each object in the spec is actually depicted. A video model on the lab's DGX computer turns the accepted panorama into a short looping clip (water, smoke, light); glitchy or lifeless clips are re-rolled. Night and weather versions follow the same path.</p><span class="tag t-model">image model</span><span class="tag t-model">video model</span><span class="tag t-check">walkability</span><span class="tag t-check">seam</span><span class="tag t-check">projection</span><span class="tag t-me">I review</span> <i>(every panorama and every clip; nothing is used until I accept it)</i></div></div>
-<div class="phase">Finish and ship</div>
-<div class="step" style="--c:#8e7cc3"><div class="num">10</div><div class="body"><b class="title">Close out</b><p>Sounds and music for each room, doors, the debrief, and the key that grades completion codes. Tests pin every answer to the dataset, so an edit that breaks an answer fails.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">test suites</span><span class="tag t-me">I review</span></div></div>
-<div class="arrow">&#9660;</div>
-<div class="step" style="--c:#8e7cc3"><div class="num">11</div><div class="body"><b class="title">Publish and play</b><p>The rooms are plain files on GitHub Pages, with no game server. A JavaScript player in your browser shows the 360° views, plays the clips and runs the puzzles, doors and map, and WebR runs real R on the scenario's dataset. Escaping writes a completion code into a PDF that you upload to Canvas. A room is published on Canvas only once its chapter is in this book.</p></div></div>
+<div class="cap"><b>The seven positions,</b> shown on the finished stack yard from the Harvest scenario, unrolled flat. Its spec begins: <i>"the gravel stack yard of an English experimental farm at harvest, among tall thatched corn ricks..."</i> The left and right edges are the same line, directly behind the viewer, so the spec keeps that seam on calm background.</div>
 </div>
+<!-- erflow:end -->
 
 Most of these steps are text written and checked by coding agents, and in the central estimate about 90% of the build energy went to those agent sessions (see below). The image and video work makes up most of the rest.
 
@@ -189,6 +170,8 @@ The four datasets below are real measurements and published compilations, lightl
 
 ### water used by power plants {-}
 
+<img class="ds-thumb" src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_power_plant_water.png" alt="Bar chart of the number of published water estimates for each type of power plant" style="float:right;width:240px;max-width:45%;margin:0 0 .6em 1em;">
+
 [Download power_plant_water.csv](/integrated_bioanalytics/data/ai_climate/power_plant_water.csv){download="power_plant_water.csv"}
 
 Each row is one published estimate of the water a type of power plant uses per megawatt-hour of electricity, compiled by the National Renewable Energy Laboratory (Macknick and colleagues, 2012). `measure` says whether the value is water **withdrawn** or water **consumed**; `fuel`, `technology` and `cooling_system` describe the plant; `study` names the original source.
@@ -197,7 +180,11 @@ Each row is one published estimate of the water a type of power plant uses per m
 2. Compare once-through and recirculating cooling twice: once for water withdrawn and once for water consumed. Plot each comparison, choose an appropriate test, and describe what happens. How does this explain why a power plant can return most of the water it takes in?
 3. Using only the consumption rows, compare consumption among the dry, hybrid, once-through, pond and recirculating cooling systems with a post hoc test. Which cooling system differs from the most others?
 
+<div style="clear:both"></div>
+
 ### power drawn by the Busta lab GPU {-}
+
+<img class="ds-thumb" src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_lab_gpu_power.png" alt="Line chart of the lab GPU's power over a 2.5-minute excerpt" style="float:right;width:240px;max-width:45%;margin:0 0 .6em 1em;">
 
 [Download lab_gpu_power.csv](/integrated_bioanalytics/data/ai_climate/lab_gpu_power.csv){download="lab_gpu_power.csv"}
 
@@ -208,7 +195,11 @@ Readings logged about every 10 seconds from the graphics processor (GPU) in the 
 3. Build a linear regression of power on utilization. How many watts does each extra percentage point of utilization cost, and what power does the model predict at 100%? Looking at your plot from question 1, what is unusual about the spread of the predictor here?
 4. Treat each reading as lasting 10 seconds and add up the energy used over the whole record, in watt-hours. Using the northern Minnesota grid factor from this chapter (0.42 kg CO2e per kWh), how many grams of CO2e is that?
 
+<div style="clear:both"></div>
+
 ### the footprint of foods {-}
+
+<img class="ds-thumb" src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_food_footprints.png" alt="Bar chart of water withdrawn per kilogram for six fruits and vegetables" style="float:right;width:240px;max-width:45%;margin:0 0 .6em 1em;">
 
 [Download food_footprints.csv](/integrated_bioanalytics/data/ai_climate/food_footprints.csv){download="food_footprints.csv"}
 
@@ -219,7 +210,11 @@ Greenhouse gas emissions, freshwater withdrawals and land use per kilogram of 38
 3. Footprints span several orders of magnitude, so take the log10 of all three. One food has a withdrawal of zero: which one, why might that be, and what does it do to a logarithm? After removing it, build two regressions: log water withdrawn on log emissions, and log land use on log emissions. Which footprint tracks emissions more closely?
 4. Run a PCA on the three log-transformed footprints. What do the loadings say Dim_1 represents? Which plant foods sit among the animal foods on Dim_1, and which food stands out on Dim_2?
 
+<div style="clear:both"></div>
+
 ### how clean is each country's electricity? {-}
+
+<img class="ds-thumb" src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_electricity_mix.png" alt="Stacked area chart of Denmark's electricity sources from 2000 to 2024" style="float:right;width:240px;max-width:45%;margin:0 0 .6em 1em;">
 
 [Download electricity_mix.csv](/integrated_bioanalytics/data/ai_climate/electricity_mix.csv){download="electricity_mix.csv"}
 
@@ -229,6 +224,8 @@ For each country and year from 2000 to 2024 (countries generating at least 1 ter
 2. For the United States, China, India, France, Germany, the United Kingdom, Poland and Canada, plot carbon intensity from 2000 to 2024. Then calculate each country's percentage change between 2000 and 2024. Which fell the most, and which barely changed?
 3. Using the 2024 rows, build a regression of carbon intensity on `coal_percent` alone, then on `coal_percent`, `gas_percent` and `oil_percent` together. How does r-squared change, and why does coal alone explain so little? (Hint: look at the countries with low coal but high carbon intensity.)
 4. Use the three-predictor model to predict the carbon intensity of each country from its mix. How close is the prediction for the United States, and what does each coefficient mean in grams of CO2e per kWh?
+
+<div style="clear:both"></div>
 
 <hr>
 

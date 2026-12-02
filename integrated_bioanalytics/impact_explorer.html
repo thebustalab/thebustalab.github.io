@@ -59,6 +59,14 @@
     .sources { height: 64px; overflow-y: auto; margin: 0 14px 10px; border-top: 1px dashed var(--line); padding-top: 6px; color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
     .sources a { color: #0b5394; word-break: break-all; }
     .sources ul { margin: 2px 0 0; padding-left: 18px; }
+    /* comparison view (?view=compare): the ten rescaled rows per tab from the class slides, linear, largest first */
+    body.compare .basis, body.compare #nextBtn, body.compare #allBtn, body.compare #logBtn, body.compare #logSep { display: none; }
+    .legend .cmp { display: none; } body.compare .legend .cmp { display: inline-flex; } body.compare .legend .full { display: none; }
+    .sw.build { background: #d9822b; } .sw.student { background: #5b9bd5; } .sw.lab { background: #7fb77e; }
+    .row.build { background: #fdf1e6; border-left-color: #d9822b; } .row.build .label { color: #7a3606; font-weight: 600; } .row.build .bar { background: #d9822b; }
+    body.compare .row.student .bar { background: #5b9bd5; }
+    .row.lab { background: #eef6ed; border-left-color: #7fb77e; } .row.lab .bar { background: #7fb77e; }
+    body.compare .row { padding: 5px 4px; } body.compare .label { font-size: 0.86rem; } body.compare .vals { font-size: 0.82rem; }
     @media (max-width: 560px) {
       .row { grid-template-columns: 1fr auto; row-gap: 2px; }
       .bar-wrap { grid-column: 1 / -1; order: 3; }
@@ -74,16 +82,17 @@
       <button id="tabCo2" class="tab co2 active" type="button">CO₂e (kg)</button>
       <button id="tabWater" class="tab water" type="button">Water (L)</button>
       <span class="basis" role="group" aria-label="Water basis"><button id="basisConsumed" type="button" aria-pressed="true" title="Water taken from a watershed and not returned">Consumed</button><button id="basisWithdrawn" type="button" aria-pressed="false" title="All water taken, including water returned afterwards">Withdrawn</button></span>
-      <span class="sep"></span>
+      <span class="sep" id="logSep"></span>
       <button id="nextBtn" class="primary" type="button">Next</button>
       <button id="allBtn" type="button">Show all</button>
       <button id="logBtn" class="toggle" type="button" aria-pressed="false">Log scale</button>
+      <button id="viewBtn" type="button"></button>
     </div>
   </div>
   <div class="viz">
     <div class="meta">
       <span id="status" role="status" aria-live="polite">Loading data…</span>
-      <span class="legend"><span><i class="sw everyday"></i>Everyday</span><span><i class="sw course"></i>Course activity</span><span><i class="sw ai"></i>AI and data centers</span><span>| = central value, bar = low–high range</span></span>
+      <span class="legend"><span class="full"><i class="sw everyday"></i>Everyday</span><span class="full"><i class="sw course"></i>Course activity</span><span class="full"><i class="sw ai"></i>AI and data centers</span><span class="cmp"><i class="sw build"></i>Building an escape room</span><span class="cmp"><i class="sw student"></i>Common student activities</span><span class="cmp"><i class="sw lab"></i>Chemistry buildings and larger</span><span>| = central value, bar = low–high range</span></span>
     </div>
     <div id="rows"></div>
     <div id="axis" class="axis"></div>
@@ -103,6 +112,10 @@ const AXIS_NOTE = {
   water: ' (water consumed: evaporated, used up or not returned to its source)',
   withdrawn: ' (water withdrawn: all water taken, including water returned to its source afterwards)',
 };
+const params = new URLSearchParams(location.search);
+const COMPARE = params.get('view') === 'compare';
+const DATA_FILE = COMPARE ? 'data/impact_explorer_compare.csv' : 'data/impact_explorer.csv';
+document.body.classList.toggle('compare', COMPARE);
 const state = { rows: [], metric: 'co2', visible: { co2: 1, water: 1, withdrawn: 1 }, log: false, selected: null, domEl: new Map(), domMetric: null, loaded: false };
 
 function splitLine(line) {
@@ -126,7 +139,7 @@ const numOrNull = s => (s !== '' && Number.isFinite(Number(s))) ? Number(s) : nu
 function buildRows(raw) {
   return raw.filter(r => r.activity).map(r => ({
     activity: r.activity,
-    category: ['course', 'ai'].includes(r.category) ? r.category : 'everyday',
+    category: (COMPARE ? ['build', 'student', 'lab'] : ['course', 'ai']).includes(r.category) ? r.category : (COMPARE ? 'student' : 'everyday'),
     sources: (r.source || '').split(';').map(s => s.trim()).filter(Boolean),
     co2: figure(r.co2_low, r.co2_central, r.co2_high),
     water: figure(r.water_low, r.water_central, r.water_high),
@@ -143,9 +156,14 @@ function figure(lo, c, hi) {
 }
 
 function metricRows(m) {
-  return state.rows.filter(r => r[m]).map(r => ({ ...r, f: r[m] })).sort((a, b) => a.f.central - b.f.central);
+  const dir = COMPARE ? -1 : 1;   // the comparison view lists the largest first, as on the class slides
+  return state.rows.filter(r => r[m]).map(r => ({ ...r, f: r[m] })).sort((a, b) => dir * (a.f.central - b.f.central));
 }
-function visibleRows(m) { const all = metricRows(m); return all.slice(0, Math.max(1, Math.min(state.visible[m], all.length))); }
+function visibleRows(m) {
+  const all = metricRows(m);
+  if (COMPARE) return all;
+  return all.slice(0, Math.max(1, Math.min(state.visible[m], all.length)));
+}
 
 function fmt(v) {
   if (v === 0) return '0';
@@ -161,7 +179,11 @@ function fmt(v) {
 
 function axisFor(data) {
   const maxV = Math.max(...data.map(d => d.f.high ?? d.f.central));
-  if (!state.log) return { log: false, lo: 0, hi: maxV };
+  if (!state.log) {   // round the top of a linear axis up to a tidy step so the ticks read 0, 100, 200...
+    const raw = maxV / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(v => v >= raw);
+    return { log: false, lo: 0, hi: Math.ceil(maxV / step) * step, step };
+  }
   const minV = Math.min(...data.map(d => d.f.low ?? d.f.central));
   const lo = Math.pow(10, Math.floor(Math.log10(minV)));
   let hi = maxV; if (hi <= lo) hi = lo * 10;
@@ -186,7 +208,7 @@ function ticks(ax) {
     if (out.length > 7) return out.filter((_, i) => i % 2 === 0);
     return out;
   }
-  for (let i = 0; i <= 4; i++) out.push(ax.hi * i / 4);
+  for (let v = 0; v <= ax.hi * 1.0001; v += ax.step) out.push(v);
   return out;
 }
 
@@ -197,7 +219,7 @@ function makeRow(d, metric) {
   row.setAttribute('aria-label', 'Show sources for ' + d.activity);
   row.innerHTML = '<div class="label"></div><div class="bar-wrap"><div class="bar"></div><div class="mid"></div></div><div class="vals"></div>';
   row.querySelector('.label').textContent = d.activity;
-  const rng = d.f.low !== null ? ` <small>(${fmt(d.f.low)}–${fmt(d.f.high)})</small>` : '';
+  const rng = d.f.low !== null && d.f.low !== d.f.high ? ` <small>(${fmt(d.f.low)}–${fmt(d.f.high)})</small>` : '';
   row.querySelector('.vals').innerHTML = `<strong>${fmt(d.f.central)}</strong> ${UNITS[metric]}${rng}`;
   const pick = () => select(d);
   row.addEventListener('click', pick);
@@ -256,7 +278,9 @@ function render() {
   axisTitleEl.textContent = `${UNITS[m]}, ${ax.log ? 'log' : 'linear'} scale` + (AXIS_NOTE[m] || '');
   const done = data.length >= all.length;
   nextBtn.textContent = done ? 'Reset' : 'Next';
-  statusEl.textContent = `Showing ${data.length} of ${all.length} activities with ${NAMES[m]} figures.`;
+  statusEl.textContent = COMPARE
+    ? `${data.length} activities, each rescaled to a similar size (click a row to see how and its sources).`
+    : `Showing ${data.length} of ${all.length} activities with ${NAMES[m]} figures.`;
   if (fresh.length === 1) select(fresh[0]);
   else if (state.selected) rowsEl.querySelectorAll('.row').forEach(r => r.classList.toggle('selected', r.dataset.key === state.selected));
 }
@@ -266,7 +290,14 @@ tabCo2.addEventListener('click', () => setMetric('co2'));
 tabWater.addEventListener('click', () => { if (state.metric === 'co2') setMetric('water'); });
 basisConsumed.addEventListener('click', () => setMetric('water'));
 basisWithdrawn.addEventListener('click', () => setMetric('withdrawn'));
-const startMetric = new URLSearchParams(location.search).get('metric');
+const startMetric = params.get('metric');
+const viewBtn = $('viewBtn');
+viewBtn.textContent = COMPARE ? 'All activities' : 'Ten-row comparison';
+viewBtn.addEventListener('click', () => {
+  const q = new URLSearchParams(); if (!COMPARE) q.set('view', 'compare');
+  const m = state.metric === 'withdrawn' ? 'water' : state.metric; if (m !== 'co2') q.set('metric', m);
+  location.search = q.toString();
+});
 if (startMetric && UNITS[startMetric]) state.metric = startMetric;
 nextBtn.addEventListener('click', () => {
   const m = state.metric, total = metricRows(m).length;
@@ -277,7 +308,7 @@ nextBtn.addEventListener('click', () => {
 allBtn.addEventListener('click', () => { state.visible[state.metric] = metricRows(state.metric).length; render(); });
 logBtn.addEventListener('click', () => { state.log = !state.log; render(); });
 
-fetch('data/impact_explorer.csv', { cache: 'no-cache' })
+fetch(DATA_FILE, { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
   .then(text => {
     state.rows = buildRows(parseCSV(text));
@@ -285,7 +316,7 @@ fetch('data/impact_explorer.csv', { cache: 'no-cache' })
     state.loaded = true; render();
   })
   .catch(err => {
-    statusEl.textContent = `Could not load data/impact_explorer.csv (${err.message}). If you opened this file directly from disk, serve the folder over HTTP instead.`;
+    statusEl.textContent = `Could not load ${DATA_FILE} (${err.message}). If you opened this file directly from disk, serve the folder over HTTP instead.`;
     console.warn('Impact Explorer data load failed:', err);
   });
 </script>
