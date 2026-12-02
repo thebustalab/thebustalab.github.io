@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impact Explorer — CHEM 5725 edition</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --card: #fff; --ink: #0f1b2a; --muted: #566579; --line: #d6dde7; --track: #e3e9f1;
+      --co2: #1f6fad; --water: #1f7a6f; --course: #b4530a; --course-bg: #fdf1e6; --ai: #6b3fa0; --ai-bg: #f3eefa;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; font-family: "Avenir Next","Segoe UI",system-ui,sans-serif; color: var(--ink); background: var(--bg); }
+    .panel { height: 100%; min-height: 560px; display: flex; flex-direction: column; background: var(--card); }
+    .top { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 1.1rem; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    button { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+    button:focus-visible, .row:focus-visible { outline: 2px solid #2b6cb0; outline-offset: 2px; }
+    .tab.active.co2 { background: var(--co2); border-color: var(--co2); color: #fff; }
+    .tab.active.water { background: var(--water); border-color: var(--water); color: #fff; }
+    .basis { display: none; gap: 0; }
+    body.water .basis { display: inline-flex; }
+    .basis button { border-radius: 0; padding: 4px 10px; font-size: 0.78rem; }
+    .basis button:first-child { border-radius: 999px 0 0 999px; }
+    .basis button:last-child { border-radius: 0 999px 999px 0; border-left: 0; }
+    .basis button[aria-pressed="true"] { background: #e3f1ee; border-color: var(--water); font-weight: 600; }
+    .primary { background: #0f1b2a; border-color: #0f1b2a; color: #fff; }
+    .toggle[aria-pressed="true"] { background: #e6edf7; border-color: #2b6cb0; font-weight: 600; }
+    .sep { width: 1px; height: 20px; background: var(--line); }
+    .viz { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px 14px 4px; }
+    .meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; }
+    .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .sw.everyday { background: var(--co2); } body.water .sw.everyday { background: var(--water); }
+    .sw.course { background: var(--course); }
+    .sw.ai { background: var(--ai); }
+    #rows { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: flex-start; }
+    .row { display: grid; grid-template-columns: 205px 1fr 205px; gap: 8px; align-items: center; padding: 2px 4px; flex-shrink: 0; cursor: pointer; border-radius: 6px; border-left: 4px solid transparent; transition: opacity 400ms; }
+    .row.course { background: var(--course-bg); border-left-color: var(--course); }
+    .row.selected { box-shadow: inset 0 0 0 1px #2b6cb0; }
+    .label { font-size: 0.76rem; line-height: 1.15; }
+    .row.course .label { color: #7a3606; font-weight: 600; }
+    .row.ai { background: var(--ai-bg); border-left-color: var(--ai); }
+    .row.ai .label { color: #4a2a73; font-weight: 600; }
+    .bar-wrap { position: relative; height: 16px; background: var(--track); border-radius: 9px; overflow: hidden; }
+    .bar { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: var(--co2); transition: left 520ms ease, width 520ms ease; min-width: 4px; }
+    body.water .bar { background: var(--water); }
+    .row.course .bar { background: var(--course); }
+    .row.ai .bar { background: var(--ai); }
+    .mid { position: absolute; top: 2px; bottom: 2px; width: 3px; margin-left: -1.5px; background: #fff; border: 1px solid #0f1b2a; border-radius: 2px; transition: left 520ms ease; }
+    .vals { font-size: 0.74rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .vals small { color: var(--muted); font-size: 0.72rem; }
+    .axis { position: relative; height: 22px; margin: 2px 187px 0 231px; border-top: 1px solid var(--line); font-size: 0.7rem; color: var(--muted); }
+    .axis .tick { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
+    .axis .tick:first-child { transform: none; }
+    .axis-title { font-size: 0.72rem; color: var(--muted); text-align: center; }
+    .sources { height: 64px; overflow-y: auto; margin: 0 14px 10px; border-top: 1px dashed var(--line); padding-top: 6px; color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
+    .sources a { color: #0b5394; word-break: break-all; }
+    .sources ul { margin: 2px 0 0; padding-left: 18px; }
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr auto; row-gap: 2px; }
+      .bar-wrap { grid-column: 1 / -1; order: 3; }
+      .axis { margin-left: 8px; margin-right: 8px; }
+    }
+  </style>
+</head>
+<body>
+<section class="panel">
+  <div class="top">
+    <h1>Impact Explorer — CHEM 5725 edition</h1>
+    <div class="controls">
+      <button id="tabCo2" class="tab co2 active" type="button">CO₂e (kg)</button>
+      <button id="tabWater" class="tab water" type="button">Water (L)</button>
+      <span class="basis" role="group" aria-label="Water basis"><button id="basisConsumed" type="button" aria-pressed="true" title="Water taken from a watershed and not returned">Consumed</button><button id="basisWithdrawn" type="button" aria-pressed="false" title="All water taken, including water returned afterwards">Withdrawn</button></span>
+      <span class="sep"></span>
+      <button id="nextBtn" class="primary" type="button">Next</button>
+      <button id="allBtn" type="button">Show all</button>
+      <button id="logBtn" class="toggle" type="button" aria-pressed="false">Log scale</button>
+    </div>
+  </div>
+  <div class="viz">
+    <div class="meta">
+      <span id="status" role="status" aria-live="polite">Loading data…</span>
+      <span class="legend"><span><i class="sw everyday"></i>Everyday</span><span><i class="sw course"></i>Course activity</span><span><i class="sw ai"></i>AI and data centers</span><span>| = central value, bar = low–high range</span></span>
+    </div>
+    <div id="rows"></div>
+    <div id="axis" class="axis"></div>
+    <div id="axisTitle" class="axis-title"></div>
+  </div>
+  <div class="sources" id="sources">Click an activity to see its sources.</div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const rowsEl = $('rows'), axisEl = $('axis'), axisTitleEl = $('axisTitle'), sourcesEl = $('sources'), statusEl = $('status');
+const nextBtn = $('nextBtn'), allBtn = $('allBtn'), logBtn = $('logBtn'), tabCo2 = $('tabCo2'), tabWater = $('tabWater');
+const basisConsumed = $('basisConsumed'), basisWithdrawn = $('basisWithdrawn');
+const UNITS = { co2: 'kg CO₂e', water: 'L', withdrawn: 'L' };
+const NAMES = { co2: 'CO₂e', water: 'water-consumed', withdrawn: 'water-withdrawn' };
+const AXIS_NOTE = {
+  water: ' (water consumed: evaporated, used up or not returned to its source)',
+  withdrawn: ' (water withdrawn: all water taken, including water returned to its source afterwards)',
+};
+const state = { rows: [], metric: 'co2', visible: { co2: 1, water: 1, withdrawn: 1 }, log: false, selected: null, domEl: new Map(), domMetric: null, loaded: false };
+
+function splitLine(line) {
+  const out = []; let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+    else if (ch === ',' && !q) { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur); return out;
+}
+function parseCSV(text) {
+  const lines = text.replace(/\r/g, '').split('\n').filter(l => l.trim());
+  if (!lines.length) return [];
+  const head = splitLine(lines[0]).map(h => h.trim());
+  return lines.slice(1).map(l => { const p = splitLine(l), o = {}; head.forEach((h, i) => o[h] = (p[i] || '').trim()); return o; });
+}
+const numOrNull = s => (s !== '' && Number.isFinite(Number(s))) ? Number(s) : null;
+
+function buildRows(raw) {
+  return raw.filter(r => r.activity).map(r => ({
+    activity: r.activity,
+    category: ['course', 'ai'].includes(r.category) ? r.category : 'everyday',
+    sources: (r.source || '').split(';').map(s => s.trim()).filter(Boolean),
+    co2: figure(r.co2_low, r.co2_central, r.co2_high),
+    water: figure(r.water_low, r.water_central, r.water_high),
+    withdrawn: figure(r.withdrawn_low, r.withdrawn_central, r.withdrawn_high),
+  }));
+}
+// null when the row has no figure for the metric; central falls back to the midpoint of low/high.
+function figure(lo, c, hi) {
+  lo = numOrNull(lo); c = numOrNull(c); hi = numOrNull(hi);
+  if (c === null && lo !== null && hi !== null) c = (lo + hi) / 2;
+  if (c === null) return null;
+  const range = lo !== null && hi !== null;
+  return { central: c, low: range ? Math.min(lo, c) : null, high: range ? Math.max(hi, c) : null };
+}
+
+function metricRows(m) {
+  return state.rows.filter(r => r[m]).map(r => ({ ...r, f: r[m] })).sort((a, b) => a.f.central - b.f.central);
+}
+function visibleRows(m) { const all = metricRows(m); return all.slice(0, Math.max(1, Math.min(state.visible[m], all.length))); }
+
+function fmt(v) {
+  if (v === 0) return '0';
+  const a = Math.abs(v);
+  if (a >= 1e6) return (v / 1e6).toLocaleString('en-US', { maximumSignificantDigits: 3 }) + ' million';
+  if (a >= 1000) return Math.round(v).toLocaleString('en-US');
+  if (a >= 100) return v.toFixed(0);
+  if (a >= 10) return v.toFixed(1).replace(/\.0$/, '');
+  if (a >= 1) return v.toFixed(2).replace(/0$/, '').replace(/\.$/, '');
+  if (a >= 0.01) return v.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+  return v.toPrecision(2);
+}
+
+function axisFor(data) {
+  const maxV = Math.max(...data.map(d => d.f.high ?? d.f.central));
+  if (!state.log) return { log: false, lo: 0, hi: maxV };
+  const minV = Math.min(...data.map(d => d.f.low ?? d.f.central));
+  const lo = Math.pow(10, Math.floor(Math.log10(minV)));
+  let hi = maxV; if (hi <= lo) hi = lo * 10;
+  return { log: true, lo, hi };
+}
+function pos(ax, v) {
+  const p = ax.log ? (Math.log10(Math.max(v, ax.lo)) - Math.log10(ax.lo)) / (Math.log10(ax.hi) - Math.log10(ax.lo))
+                   : (v - ax.lo) / (ax.hi - ax.lo);
+  return Math.max(0, Math.min(100, p * 100));
+}
+function geometry(d, ax) {
+  // Range rows float from low to high; central-only rows run from the axis start to the central value.
+  const a = d.f.low !== null ? pos(ax, d.f.low) : 0;
+  const b = d.f.high !== null ? pos(ax, d.f.high) : pos(ax, d.f.central);
+  return { left: a, width: Math.max(1, b - a), mid: pos(ax, d.f.central) };
+}
+
+function ticks(ax) {
+  const out = [];
+  if (ax.log) {
+    for (let e = Math.log10(ax.lo); Math.pow(10, e) <= ax.hi * 1.0001; e++) out.push(Math.pow(10, e));
+    if (out.length > 7) return out.filter((_, i) => i % 2 === 0);
+    return out;
+  }
+  for (let i = 0; i <= 4; i++) out.push(ax.hi * i / 4);
+  return out;
+}
+
+function makeRow(d, metric) {
+  const row = document.createElement('div');
+  row.className = 'row ' + d.category;
+  row.tabIndex = 0; row.setAttribute('role', 'button');
+  row.setAttribute('aria-label', 'Show sources for ' + d.activity);
+  row.innerHTML = '<div class="label"></div><div class="bar-wrap"><div class="bar"></div><div class="mid"></div></div><div class="vals"></div>';
+  row.querySelector('.label').textContent = d.activity;
+  const rng = d.f.low !== null ? ` <small>(${fmt(d.f.low)}–${fmt(d.f.high)})</small>` : '';
+  row.querySelector('.vals').innerHTML = `<strong>${fmt(d.f.central)}</strong> ${UNITS[metric]}${rng}`;
+  const pick = () => select(d);
+  row.addEventListener('click', pick);
+  row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  return row;
+}
+
+function select(d) {
+  state.selected = d.activity;
+  rowsEl.querySelectorAll('.row').forEach(r => r.classList.toggle('selected', r.dataset.key === d.activity));
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const items = d.sources.map(s => /^https?:\/\//i.test(s)
+    ? `<li><a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${esc(s)}</a></li>` : `<li>${esc(s)}</li>`).join('');
+  sourcesEl.innerHTML = `<strong>${esc(d.activity)}</strong>` + (items ? `<ul>${items}</ul>` : '<br>No source listed.');
+}
+
+function render() {
+  if (!state.loaded) return;
+  const m = state.metric;
+  const isWater = m !== 'co2';
+  document.body.classList.toggle('water', isWater);
+  tabCo2.classList.toggle('active', !isWater); tabWater.classList.toggle('active', isWater);
+  basisConsumed.setAttribute('aria-pressed', String(m === 'water')); basisWithdrawn.setAttribute('aria-pressed', String(m === 'withdrawn'));
+  logBtn.setAttribute('aria-pressed', String(state.log));
+  const all = metricRows(m), data = visibleRows(m);
+  if (state.domMetric !== m) { rowsEl.innerHTML = ''; state.domEl.clear(); state.domMetric = m; }
+  if (!data.length) { statusEl.textContent = `No ${NAMES[m]} figures in the data file.`; axisEl.innerHTML = ''; return; }
+  const ax = axisFor(data);
+  const keys = new Set(data.map(d => d.activity));
+  for (const [k, el] of state.domEl) if (!keys.has(k)) { el.remove(); state.domEl.delete(k); }
+  const fresh = [];
+  data.forEach((d, i) => {
+    let el = state.domEl.get(d.activity);
+    if (!el) {
+      el = makeRow(d, m); el.dataset.key = d.activity; state.domEl.set(d.activity, el);
+      const g = geometry(d, state.prevAx || ax);
+      el.querySelector('.bar').style.cssText = `left:${g.left}%;width:${g.width}%`;
+      el.querySelector('.mid').style.left = g.mid + '%';
+      fresh.push(d);
+    }
+    if (rowsEl.children[i] !== el) rowsEl.insertBefore(el, rowsEl.children[i] || null);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    for (const d of data) {
+      const el = state.domEl.get(d.activity); if (!el) continue;
+      const g = geometry(d, ax);
+      const bar = el.querySelector('.bar'); bar.style.left = g.left + '%'; bar.style.width = g.width + '%';
+      el.querySelector('.mid').style.left = g.mid + '%';
+    }
+  }));
+  state.prevAx = ax;
+  axisEl.innerHTML = '';
+  for (const t of ticks(ax)) {
+    const s = document.createElement('span'); s.className = 'tick'; s.style.left = pos(ax, t) + '%'; s.textContent = fmt(t); axisEl.appendChild(s);
+  }
+  axisTitleEl.textContent = `${UNITS[m]}, ${ax.log ? 'log' : 'linear'} scale` + (AXIS_NOTE[m] || '');
+  const done = data.length >= all.length;
+  nextBtn.textContent = done ? 'Reset' : 'Next';
+  statusEl.textContent = `Showing ${data.length} of ${all.length} activities with ${NAMES[m]} figures.`;
+  if (fresh.length === 1) select(fresh[0]);
+  else if (state.selected) rowsEl.querySelectorAll('.row').forEach(r => r.classList.toggle('selected', r.dataset.key === state.selected));
+}
+
+function setMetric(m) { state.metric = m; state.prevAx = null; render(); }
+tabCo2.addEventListener('click', () => setMetric('co2'));
+tabWater.addEventListener('click', () => { if (state.metric === 'co2') setMetric('water'); });
+basisConsumed.addEventListener('click', () => setMetric('water'));
+basisWithdrawn.addEventListener('click', () => setMetric('withdrawn'));
+const startMetric = new URLSearchParams(location.search).get('metric');
+if (startMetric && UNITS[startMetric]) state.metric = startMetric;
+nextBtn.addEventListener('click', () => {
+  const m = state.metric, total = metricRows(m).length;
+  state.visible[m] = state.visible[m] >= total ? 1 : state.visible[m] + 1;
+  if (state.visible[m] === 1) { state.domMetric = null; state.prevAx = null; }
+  render();
+});
+allBtn.addEventListener('click', () => { state.visible[state.metric] = metricRows(state.metric).length; render(); });
+logBtn.addEventListener('click', () => { state.log = !state.log; render(); });
+
+fetch('data/impact_explorer.csv', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+  .then(text => {
+    state.rows = buildRows(parseCSV(text));
+    if (!state.rows.length) throw new Error('the data file has no rows');
+    state.loaded = true; render();
+  })
+  .catch(err => {
+    statusEl.textContent = `Could not load data/impact_explorer.csv (${err.message}). If you opened this file directly from disk, serve the folder over HTTP instead.`;
+    console.warn('Impact Explorer data load failed:', err);
+  });
+</script>
+</body>
+</html>

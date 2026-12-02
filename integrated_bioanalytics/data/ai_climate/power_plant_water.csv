@@ -1,0 +1,308 @@
+measure,fuel,technology,cooling_system,notes,gallons_per_MWh,study
+consumption,Coal,IGCC,Recirculating,,360.0,NETL 2010a
+consumption,Coal,IGCC,Recirculating,,330.0,NETL 2010a
+consumption,Coal,IGCC,Recirculating,,318.0,NETL 2010a
+consumption,Coal,IGCC,Recirculating,,371.5,NETL 2007b
+consumption,Coal,IGCC,Recirculating,,389.8,NETL 2007b
+consumption,Coal,IGCC,Recirculating,,387.6,NETL 2007b
+consumption,Coal,IGCC,Recirculating,,439.2,NETL 2007b
+consumption,Coal,IGCC,Recirculating,,418.4,NETL 2010c
+consumption,Coal,IGCC with CCS,Recirculating,,522.0,NETL 2010a
+consumption,Coal,IGCC with CCS,Recirculating,,540.0,NETL 2010a
+consumption,Coal,IGCC with CCS,Recirculating,,558.0,NETL 2010a
+consumption,Coal,IGCC with CCS,Recirculating,,604.0,NETL 2010c
+consumption,Coal,Generic,Recirculating,,541.0,WRA 2008
+consumption,Coal,Generic,Recirculating,,686.8,Gleick 1993
+consumption,Coal,Generic,Recirculating,,1100.0,Hoffman et al. 2004
+consumption,Coal,Generic,Recirculating,,700.0,Dziegielewski and Bik 2006
+consumption,Coal,Generic,Recirculating,,480.0,EPRI 2002
+consumption,Coal,Generic,Once-through,,317.0,Gleick 1993
+consumption,Coal,Generic,Once-through,,100.0,Hoffman et al. 2004
+consumption,Coal,Generic,Once-through,,200.0,Dziegielewski and Bik 2006
+consumption,Coal,Generic,Once-through,,300.0,EPRI 2002
+consumption,Coal,Generic,Pond,,390.0,EPRI 2002
+consumption,Coal,Generic,Pond,,700.0,Dziegielewski and Bik 2006
+consumption,Coal,Fluidized Bed,Once-through,,211.3,Gleick 1993
+consumption,Coal,Subcritical with CCS,Recirculating,,942.0,NETL 2010a
+consumption,Coal,Subcritical with CCS,Recirculating,,899.5,NETL 2010c
+consumption,Coal,Supercritical with CCS,Recirculating,,846.0,NETL 2010a
+consumption,Coal,Supercritical with CCS,Recirculating,,815.0,Zhai 2011
+consumption,Coal,Supercritical with CCS,Recirculating,,906.7,NETL 2010c
+consumption,Coal,Subcritical Pulverized Coal,Recirculating,,479.0,NETL 2009b
+consumption,Coal,Subcritical Pulverized Coal,Recirculating,wet FGD,462.0,NETL 2009a
+consumption,Coal,Subcritical Pulverized Coal,Recirculating,dry FGD,437.0,NETL 2009a
+consumption,Coal,Subcritical Pulverized Coal,Recirculating,no FGD,394.0,NETL 2009a
+consumption,Coal,Subcritical Pulverized Coal,Recirculating,,510.0,NETL 2010a
+consumption,Coal,Subcritical Pulverized Coal,Recirculating,,663.8,NETL 2007a
+consumption,Coal,Subcritical Pulverized Coal,Recirculating,,552.9,NETL 2010b
+consumption,Coal,Subcritical Pulverized Coal,Once-through,wet FGD,138.0,NETL 2009a
+consumption,Coal,Subcritical Pulverized Coal,Once-through,dry FGD,113.0,NETL 2009a
+consumption,Coal,Subcritical Pulverized Coal,Once-through,no FGD,71.0,NETL 2009a
+consumption,Coal,Subcritical Pulverized Coal,Pond,wet FGD,804.0,NETL 2009a
+consumption,Coal,Subcritical Pulverized Coal,Pond,dry FGD,779.0,NETL 2009a
+consumption,Coal,Subcritical Pulverized Coal,Pond,no FGD,737.0,NETL 2009a
+consumption,Coal,Supercritical Pulverized Coal,Recirculating,,490.4,NETL 2009b
+consumption,Coal,Supercritical Pulverized Coal,Recirculating,wet FGD,518.0,NETL 2009a
+consumption,Coal,Supercritical Pulverized Coal,Recirculating,dry FGD,496.0,NETL 2009a
+consumption,Coal,Supercritical Pulverized Coal,Recirculating,no FGD,458.0,NETL 2009a
+consumption,Coal,Supercritical Pulverized Coal,Recirculating,,462.0,NETL 2010a
+consumption,Coal,Supercritical Pulverized Coal,Recirculating,,593.8,NETL 2007a
+consumption,Coal,Supercritical Pulverized Coal,Recirculating,,445.0,Zhai 2011
+consumption,Coal,Supercritical Pulverized Coal,Recirculating,,533.2,NETL 2010c
+consumption,Coal,Supercritical Pulverized Coal,Once-through,wet FGD,124.0,NETL 2009a
+consumption,Coal,Supercritical Pulverized Coal,Once-through,dry FGD,103.0,NETL 2009a
+consumption,Coal,Supercritical Pulverized Coal,Once-through,no FGD,64.0,NETL 2009a
+consumption,Coal,Supercritical Pulverized Coal,Pond,wet FGD,64.0,NETL 2009a
+consumption,Coal,Supercritical Pulverized Coal,Pond,dry FGD,42.0,NETL 2009a
+consumption,Coal,Supercritical Pulverized Coal,Pond,no FGD,4.0,NETL 2009a
+consumption,Natural Gas,Combined Cycle,Recirculating,,180.0,EPRI 2002
+consumption,Natural Gas,Combined Cycle,Recirculating,,275.0,Leitner 2002
+consumption,Natural Gas,Combined Cycle,Recirculating,,130.0,NETL 2009a
+consumption,Natural Gas,Combined Cycle,Recirculating,,197.9,NETL 2010a
+consumption,Natural Gas,Combined Cycle,Recirculating,,282.9,NETL 2007b
+consumption,Natural Gas,Combined Cycle,Recirculating,,212.1,NETL 2010c
+consumption,Natural Gas,Combined Cycle,Once-through,,20.0,NETL 2009a
+consumption,Natural Gas,Combined Cycle,Once-through,,100.0,Feeley et al. 2005
+consumption,Natural Gas,Combined Cycle,Once-through,,100.0,EPRI 2002
+consumption,Natural Gas,Combined Cycle,Pond,,240.0,NETL 2009a
+consumption,Natural Gas,Combined Cycle,Dry,,0.0,EPRI 2002
+consumption,Natural Gas,Combined Cycle,Dry,,4.0,NETL 2009a
+consumption,Natural Gas,Combined Cycle with CCS,Recirculating,,378.2,NETL 2010a
+consumption,Natural Gas,Combined Cycle with CCS,Recirculating,,407.1,NETL 2010c
+consumption,Natural Gas,Steam,Recirculating,,965.0,CEC 2008
+consumption,Natural Gas,Steam,Recirculating,,686.8,Gleick 1993
+consumption,Natural Gas,Steam,Recirculating,,662.0,WRA 2008
+consumption,Natural Gas,Steam,Recirculating,,1100.0,Feeley et al. 2005
+consumption,Natural Gas,Steam,Once-through,,190.0,CEC 2008
+consumption,Natural Gas,Steam,Once-through,,290.6,Gleick 1993
+consumption,Nuclear,Steam,Recirculating,,720.0,EPRI 2002
+consumption,Nuclear,Steam,Recirculating,,845.3,Gleick 1993
+consumption,Nuclear,Steam,Recirculating,,581.2,Gleick 1993
+consumption,Nuclear,Steam,Recirculating,,609.0,WRA 2008
+consumption,Nuclear,Steam,Recirculating,,800.0,Dziegielewski and Bik 2006
+consumption,Nuclear,Steam,Recirculating,,624.0,NETL 2009a
+consumption,Nuclear,Steam,Once-through,,400.0,EPRI 2002
+consumption,Nuclear,Steam,Once-through,,137.0,NETL 2009a
+consumption,Nuclear,Steam,Once-through,,400.0,Dziegielewski and Bik 2006
+consumption,Nuclear,Steam,Once-through,,100.0,Hoffman et al. 2004
+consumption,Nuclear,Steam,Pond,,720.0,EPRI 2002
+consumption,Nuclear,Steam,Pond,,500.0,Dziegielewski and Bik 2006
+consumption,Biopower,Steam,Recirculating,,480.0,EPRI 2002
+consumption,Biopower,Steam,Recirculating,,965.0,CEC 2008
+consumption,Biopower,Steam,Recirculating,,609.2,EPRI and DOE 1997
+consumption,Biopower,Steam,Recirculating,,497.0,EPRI and DOE 1997
+consumption,Biopower,Steam,Once-through,,300.0,EPRI 2002
+consumption,Biopower,Steam,Pond,,390.0,EPRI 2002
+consumption,Biopower,Biogas,Tower,,235.3,Mann 1997
+consumption,Biopower,Biogas,Dry,,35.2,EPRI and DOE 1997
+consumption,CSP,Trough,Recirculating,,848.9,Viebahn et al. 2008
+consumption,CSP,Trough,Recirculating,,738.0,Viebahn et al. 2008
+consumption,CSP,Trough,Recirculating,,813.9,Sargent and Lundy 2003
+consumption,CSP,Trough,Recirculating,,772.0,Leitner 2002
+consumption,CSP,Trough,Recirculating,,776.7,Stoddard et al. 2006
+consumption,CSP,Trough,Recirculating,,974.8,Kelly 2006
+consumption,CSP,Trough,Recirculating,,1056.7,Gleick 1993
+consumption,CSP,Trough,Recirculating,,864.8,WorleyParsons 2009b
+consumption,CSP,Trough,Recirculating,,988.0,Cohen et al. 1999
+consumption,CSP,Trough,Recirculating,,1010.0,Cohen et al. 1999
+consumption,CSP,Trough,Recirculating,,985.0,Cohen et al. 1999
+consumption,CSP,Trough,Recirculating,,817.0,Cohen et al. 1999
+consumption,CSP,Trough,Recirculating,,820.0,Cohen et al. 1999
+consumption,CSP,Trough,Recirculating,,856.0,Kutscher and Buys 2006
+consumption,CSP,Trough,Recirculating,,1011.8,WorleyParsons 2009a
+consumption,CSP,Trough,Recirculating,,947.7,WorleyParsons 2009a
+consumption,CSP,Trough,Recirculating,,947.6,WorleyParsons 2009b
+consumption,CSP,Trough,Recirculating,,951.0,Burkhardt et al. 2011
+consumption,CSP,Trough,Dry,,78.7,Kelly 2006
+consumption,CSP,Trough,Dry,,78.1,Kelly 2006
+consumption,CSP,Trough,Dry,,77.9,Kelly 2006
+consumption,CSP,Trough,Dry,,77.7,Kelly 2006
+consumption,CSP,Trough,Dry,,77.9,Kelly 2006
+consumption,CSP,Trough,Dry,,78.1,Kelly 2006
+consumption,CSP,Trough,Dry,,77.7,Kelly 2006
+consumption,CSP,Trough,Dry,,42.7,WorleyParsons 2009b
+consumption,CSP,Trough,Dry,,70.5,WorleyParsons 2009a
+consumption,CSP,Trough,Dry,,66.8,WorleyParsons 2009a
+consumption,CSP,Trough,Dry,,66.0,Burkhardt et al. 2011
+consumption,CSP,Trough,Hybrid,,338.0,WorleyParsons 2009b
+consumption,CSP,Trough,Hybrid,,105.0,DOE 2009
+consumption,CSP,Trough,Hybrid,,345.0,DOE 2009
+consumption,CSP,Power Tower,Recirculating,,859.6,Viebahn et al. 2008
+consumption,CSP,Power Tower,Recirculating,,813.9,Sargent and Lundy 2003
+consumption,CSP,Power Tower,Recirculating,,758.0,Leitner 2002
+consumption,CSP,Power Tower,Recirculating,,739.7,Stoddard et al. 2006
+consumption,CSP,Power Tower,Dry,,25.9,Brightsource Energy 2007
+consumption,CSP,Power Tower,Hybrid,,90.0,DOE 2009
+consumption,CSP,Power Tower,Hybrid,,250.0,DOE 2009
+consumption,CSP,Dish,none,,4.4,Leitner 2002
+consumption,CSP,Dish,none,,5.0,CEC 2008
+consumption,CSP,Linear Fresnel,Recirculating,,1000.0,DOE 2009
+consumption,PV,PV,none,,0.0,DOE 2012
+consumption,PV,PV,none,,1.5,Aspen 2011b
+consumption,PV,PV,none,,4.6,Aspen 2011a
+consumption,Wind,Wind,none,,0.3,Inhaber 2004
+consumption,Wind,Wind,none,,0.0,DOE 2006
+consumption,Geothermal,Flash,Recirculating,,19.0,CEC 2008
+consumption,Geothermal,Flash,Recirculating,,5.0,Kagel et al. 2007
+consumption,Geothermal,Flash,Recirculating,,10.0,Clark et al. 2011
+consumption,Geothermal,Flash,Recirculating,,361.0,Adee and Moore 2010
+consumption,Geothermal,Binary,Hybrid,,221.0,Kutscher and Costenaro 2002
+consumption,Geothermal,Binary,Dry,,270.0,Clark et al. 2011
+consumption,Geothermal,EGS,Dry,,505.0,Clark et al. 2011
+consumption,Geothermal,Flash,Dry,,5.0,Clark et al. 2011
+consumption,Geothermal,Binary,Hybrid,,700.0,Kozubal and Kutscher 2003
+withdrawal,Coal,IGCC,Recirculating,,604.8,Meridian 1989
+withdrawal,Coal,IGCC,Recirculating,,375.3,NETL 2007b
+withdrawal,Coal,IGCC,Recirculating,,361.8,NETL 2007b
+withdrawal,Coal,IGCC,Recirculating,,358.3,NETL 2007b
+withdrawal,Coal,IGCC,Recirculating,,371.5,NETL 2007a
+withdrawal,Coal,IGCC,Recirculating,,389.8,NETL 2007a
+withdrawal,Coal,IGCC,Recirculating,,387.6,NETL 2007a
+withdrawal,Coal,IGCC,Recirculating,,439.2,NETL 2007a
+withdrawal,Coal,IGCC,Recirculating,,456.0,NETL 2010a
+withdrawal,Coal,IGCC,Recirculating,,420.0,NETL 2010a
+withdrawal,Coal,IGCC,Recirculating,,396.0,NETL 2010a
+withdrawal,Coal,IGCC,Recirculating,,527.5,NETL 2010c
+withdrawal,Coal,IGCC with CCS,Recirculating,,494.6,NETL 2007b
+withdrawal,Coal,IGCC with CCS,Recirculating,,479.0,NETL 2007b
+withdrawal,Coal,IGCC with CCS,Recirculating,,529.6,NETL 2007b
+withdrawal,Coal,IGCC with CCS,Recirculating,,642.0,NETL 2010a
+withdrawal,Coal,IGCC with CCS,Recirculating,,666.0,NETL 2010a
+withdrawal,Coal,IGCC with CCS,Recirculating,,678.0,NETL 2010a
+withdrawal,Coal,IGCC with CCS,Recirculating,,742.4,NETL 2010c
+withdrawal,Coal,Generic,Recirculating,,1200.0,Hoffman et al. 2004
+withdrawal,Coal,Generic,Recirculating,,550.0,EPRI 2002
+withdrawal,Coal,Generic,Recirculating,,1000.0,Dziegielewski and Bik 2006
+withdrawal,Coal,Generic,Recirculating,,1009.2,Meridian 1989
+withdrawal,Coal,Generic,Once-through,,35000.0,EPRI 2002
+withdrawal,Coal,Generic,Once-through,,37700.0,Hoffman et al. 2004
+withdrawal,Coal,Generic,Once-through,,44000.0,Dziegielewski and Bik 2006
+withdrawal,Coal,Generic,Once-through,,20605.3,Inhaber 2004
+withdrawal,Coal,Generic,Pond,,450.0,EPRI 2002
+withdrawal,Coal,Generic,Pond,,24000.0,Dziegielewski and Bik 2006
+withdrawal,Coal,Fluidized Bed,Recirculating,,1009.2,Meridian 1989
+withdrawal,Coal,Subcritical with CCS,Recirculating,,1329.5,NETL 2007b
+withdrawal,Coal,Subcritical with CCS,Recirculating,,1224.0,NETL 2010a
+withdrawal,Coal,Subcritical with CCS,Recirculating,,1449.0,NETL 2010b
+withdrawal,Coal,Supercritical with CCS,Recirculating,,1147.7,NETL 2007b
+withdrawal,Coal,Supercritical with CCS,Recirculating,,1098.0,NETL 2010a
+withdrawal,Coal,Supercritical with CCS,Recirculating,,1157.0,Zhai 2011
+withdrawal,Coal,Supercritical with CCS,Recirculating,,1146.9,NETL 2010c
+withdrawal,Coal,Subcritical Pulverized Coal,Recirculating,,500.0,NETL 2009b
+withdrawal,Coal,Subcritical Pulverized Coal,Recirculating,wet FGD,531.0,NETL 2009a
+withdrawal,Coal,Subcritical Pulverized Coal,Recirculating,dry FGD,506.0,NETL 2009a
+withdrawal,Coal,Subcritical Pulverized Coal,Recirculating,no FGD,463.0,NETL 2009a
+withdrawal,Coal,Subcritical Pulverized Coal,Recirculating,,677.7,NETL 2009b
+withdrawal,Coal,Subcritical Pulverized Coal,Recirculating,,663.8,NETL 2009a
+withdrawal,Coal,Subcritical Pulverized Coal,Recirculating,,642.0,NETL 2010a
+withdrawal,Coal,Subcritical Pulverized Coal,Recirculating,,713.8,NETL 2010b
+withdrawal,Coal,Subcritical Pulverized Coal,Once-through,wet FGD,27113.0,NETL 2009a
+withdrawal,Coal,Subcritical Pulverized Coal,Once-through,dry FGD,27088.0,NETL 2009a
+withdrawal,Coal,Subcritical Pulverized Coal,Once-through,no FGD,27046.0,NETL 2009a
+withdrawal,Coal,Subcritical Pulverized Coal,Pond,wet FGD,17927.0,NETL 2009a
+withdrawal,Coal,Subcritical Pulverized Coal,Pond,dry FGD,17902.0,NETL 2009a
+withdrawal,Coal,Subcritical Pulverized Coal,Pond,no FGD,17859.0,NETL 2009a
+withdrawal,Coal,Supercritical Pulverized Coal,Recirculating,,642.0,NETL 2009b
+withdrawal,Coal,Supercritical Pulverized Coal,Recirculating,wet FGD,669.0,NETL 2009a
+withdrawal,Coal,Supercritical Pulverized Coal,Recirculating,dry FGD,648.0,NETL 2009a
+withdrawal,Coal,Supercritical Pulverized Coal,Recirculating,no FGD,609.0,NETL 2009a
+withdrawal,Coal,Supercritical Pulverized Coal,Recirculating,,593.6,NETL 2007b
+withdrawal,Coal,Supercritical Pulverized Coal,Recirculating,,582.0,NETL 2010a
+withdrawal,Coal,Supercritical Pulverized Coal,Recirculating,,593.8,NETL 2007a
+withdrawal,Coal,Supercritical Pulverized Coal,Recirculating,,634.0,Zhai 2011
+withdrawal,Coal,Supercritical Pulverized Coal,Recirculating,,669.9,NETL 2010c
+withdrawal,Coal,Supercritical Pulverized Coal,Once-through,wet FGD,22611.0,NETL 2009a
+withdrawal,Coal,Supercritical Pulverized Coal,Once-through,dry FGD,22590.0,NETL 2009a
+withdrawal,Coal,Supercritical Pulverized Coal,Once-through,no FGD,22551.0,NETL 2009a
+withdrawal,Coal,Supercritical Pulverized Coal,Pond,wet FGD,15057.0,NETL 2009a
+withdrawal,Coal,Supercritical Pulverized Coal,Pond,dry FGD,15035.0,NETL 2009a
+withdrawal,Coal,Supercritical Pulverized Coal,Pond,no FGD,14996.0,NETL 2009a
+withdrawal,Natural Gas,Combined Cycle,Recirculating,,230.0,EPRI 2002
+withdrawal,Natural Gas,Combined Cycle,Recirculating,,250.0,EPRI 2002
+withdrawal,Natural Gas,Combined Cycle,Recirculating,,150.0,NETL 2009a
+withdrawal,Natural Gas,Combined Cycle,Recirculating,,269.0,NETL 2007b
+withdrawal,Natural Gas,Combined Cycle,Recirculating,,282.9,NETL 2007a
+withdrawal,Natural Gas,Combined Cycle,Recirculating,,255.3,NETL 2010a
+withdrawal,Natural Gas,Combined Cycle,Recirculating,,273.9,NETL 2010c
+withdrawal,Natural Gas,Combined Cycle,Once-through,,9010.0,NETL 2009a
+withdrawal,Natural Gas,Combined Cycle,Once-through,,13750.0,EPRI 2002
+withdrawal,Natural Gas,Combined Cycle,Pond,,5950.0,NETL 2009a
+withdrawal,Natural Gas,Combined Cycle,Dry,,0.0,EPRI 2002
+withdrawal,Natural Gas,Combined Cycle,Dry,,4.0,NETL 2009a
+withdrawal,Natural Gas,Combined Cycle with CCS,Recirculating,,486.6,NETL 2007b
+withdrawal,Natural Gas,Combined Cycle with CCS,Recirculating,,505.8,NETL 2010a
+withdrawal,Natural Gas,Combined Cycle with CCS,Recirculating,,544.5,NETL 2010C
+withdrawal,Natural Gas,Steam,Recirculating,,1205.0,CEC 2008
+withdrawal,Natural Gas,Steam,Recirculating,,1200.0,Feeley et al. 2005
+withdrawal,Natural Gas,Steam,Once-through,,35000.0,CEC 2008
+withdrawal,Nuclear,Steam,Recirculating,,950.0,EPRI 2002
+withdrawal,Nuclear,Steam,Recirculating,,2600.0,Dziegielewski and Bik 2006
+withdrawal,Nuclear,Steam,Recirculating,,1101.0,NETL 2009a
+withdrawal,Nuclear,Steam,Once-through,,42500.0,EPRI 2002
+withdrawal,Nuclear,Steam,Once-through,,48000.0,Dziegielewski and Bik 2006
+withdrawal,Nuclear,Steam,Once-through,,31497.0,NETL 2009a
+withdrawal,Nuclear,Steam,Once-through,,46200.0,Hoffman et al. 2004
+withdrawal,Nuclear,Steam,Pond,,1100.0,EPRI 2002
+withdrawal,Nuclear,Steam,Pond,,13000.0,Dziegielewski and Bik 2006
+withdrawal,Biopower,Steam,Recirculating,,550.0,EPRI 2002
+withdrawal,Biopower,Steam,Recirculating,,1205.0,CEC 2008
+withdrawal,Biopower,Steam,Once-through,,35000.0,EPRI 2002
+withdrawal,Biopower,Steam,Pond,,450.0,EPRI 2002
+withdrawal,Biopower,Biogas,Tower,,235.3,Mann 1997
+withdrawal,Biopower,Biogas,Dry,,35.2,EPRI and DOE 1997
+withdrawal,CSP,Trough,Recirculating,,848.9,Viebahn et al. 2008
+withdrawal,CSP,Trough,Recirculating,,738.0,Viebahn et al. 2008
+withdrawal,CSP,Trough,Recirculating,,813.9,Sargent and Lundy 2003
+withdrawal,CSP,Trough,Recirculating,,772.0,Leitner 2002
+withdrawal,CSP,Trough,Recirculating,,776.7,Stoddard et al. 2006
+withdrawal,CSP,Trough,Recirculating,,974.8,Kelly 2006
+withdrawal,CSP,Trough,Recirculating,,1056.7,Gleick 1993
+withdrawal,CSP,Trough,Recirculating,,864.8,WorleyParsons 2009b
+withdrawal,CSP,Trough,Recirculating,,988.0,Cohen et al. 1999
+withdrawal,CSP,Trough,Recirculating,,1010.0,Cohen et al. 1999
+withdrawal,CSP,Trough,Recirculating,,985.0,Cohen et al. 1999
+withdrawal,CSP,Trough,Recirculating,,817.0,Cohen et al. 1999
+withdrawal,CSP,Trough,Recirculating,,820.0,Cohen et al. 1999
+withdrawal,CSP,Trough,Recirculating,,856.0,Kutscher and Buys 2006
+withdrawal,CSP,Trough,Recirculating,,1011.8,WorleyParsons 2009a
+withdrawal,CSP,Trough,Recirculating,,947.7,WorleyParsons 2009a
+withdrawal,CSP,Trough,Recirculating,,947.6,WorleyParsons 2009b
+withdrawal,CSP,Trough,Recirculating,,951.0,Burkhardt et al. 2011
+withdrawal,CSP,Trough,Dry,,78.7,Kelly 2006
+withdrawal,CSP,Trough,Dry,,78.1,Kelly 2006
+withdrawal,CSP,Trough,Dry,,77.9,Kelly 2006
+withdrawal,CSP,Trough,Dry,,77.7,Kelly 2006
+withdrawal,CSP,Trough,Dry,,77.9,Kelly 2006
+withdrawal,CSP,Trough,Dry,,78.1,Kelly 2006
+withdrawal,CSP,Trough,Dry,,77.7,Kelly 2006
+withdrawal,CSP,Trough,Dry,,42.7,WorleyParsons 2009b
+withdrawal,CSP,Trough,Dry,,70.5,WorleyParsons 2009a
+withdrawal,CSP,Trough,Dry,,66.8,WorleyParsons 2009a
+withdrawal,CSP,Trough,Dry,,66.0,Burkhardt et al. 2011
+withdrawal,CSP,Trough,Hybrid,,338.0,WorleyParsons 2009b
+withdrawal,CSP,Trough,Hybrid,,105.0,DOE 2009
+withdrawal,CSP,Trough,Hybrid,,345.0,DOE 2009
+withdrawal,CSP,Power Tower,Recirculating,,859.6,Viebahn et al. 2008
+withdrawal,CSP,Power Tower,Recirculating,,813.9,Sargent and Lundy 2003
+withdrawal,CSP,Power Tower,Recirculating,,758.0,Leitner 2002
+withdrawal,CSP,Power Tower,Recirculating,,739.7,Stoddard et al. 2006
+withdrawal,CSP,Power Tower,Dry,,25.9,Brightsource Energy 2007
+withdrawal,CSP,Power Tower,Hybrid,,90.0,DOE 2009
+withdrawal,CSP,Power Tower,Hybrid,,250.0,DOE 2009
+withdrawal,CSP,Dish,none,,4.4,Leitner 2002
+withdrawal,CSP,Dish,none,,5.0,CEC 2008
+withdrawal,CSP,Linear Fresnel,Recirculating,,1000.0,DOE 2009
+withdrawal,PV,PV,none,,0.0,DOE 2012
+withdrawal,PV,PV,none,,1.5,Aspen 2011b
+withdrawal,PV,PV,none,,4.6,Aspen 2011a
+withdrawal,Wind,Wind,none,,0.3,Inhaber 2004
+withdrawal,Wind,Wind,none,,0.0,DOE 2006
+withdrawal,Geothermal,Flash,Recirculating,,19.0,CEC 2008
+withdrawal,Geothermal,Flash,Recirculating,,5.0,Kagel et al. 2007
+withdrawal,Geothermal,Flash,Recirculating,,10.0,Clark et al. 2011
+withdrawal,Geothermal,Flash,Recirculating,,361.0,Adee and Moore 2010
+withdrawal,Geothermal,Binary,Hybrid,,221.0,Kutscher and Costenaro 2002
+withdrawal,Geothermal,Binary,Dry,,270.0,Clark et al. 2011
+withdrawal,Geothermal,EGS,Dry,,505.0,Clark et al. 2011
+withdrawal,Geothermal,Flash,Dry,,5.0,Clark et al. 2011
+withdrawal,Geothermal,Binary,Hybrid,,700.0,Kozubal and Kutscher 2003

@@ -4,7 +4,7 @@
 
 <div class="cc-title-slot"></div>
 
-**Is all the AI in this course bad for the climate, and for water?** It is a fair question. The escape rooms that serve as many of this course's exercises were built with heavy help from AI models that wrote code, drew scenes and animated them, and every step used electricity and water. This appendix explains where that cost comes from, puts it on the same scale as everyday and laboratory activities, adds up what the build cost, and sets it against the growing footprint of data centers. It closes with an argument, not a calculation, for why the rooms are worth it.
+**Is AI bad for the climate, and for water?** It is a good question, especially knowing that the escape rooms that serve as many of this course's exercises were built with heavy help from AI models that wrote code, drew scenes and animated them, and verified answers to each puzzle. Every step in that process used electricity and water. This appendix explains where that cost comes from, puts it on the same scale as everyday and laboratory activities, estimates the total build cost, and sets that cost against the growing footprint of data centers. The chapter closes with an argument, not a calculation, for why the AI-enabled escape room exercises are worth it.
 
 :::
 
@@ -13,23 +13,33 @@
 window.WEBR_CELL_CONFIG = { packages: ["dplyr","ggplot2","readr"], datasets: [{ name: "impact_explorer", url: "/integrated_bioanalytics/data/impact_explorer.csv" }], setup: "suppressMessages({library(dplyr); library(ggplot2); library(readr)})" };
 </script>
 
-## where the cost comes from {-}
+## models and AI {-}
 
-A language model writes its reply one token (a word or piece of a word) at a time, and every token takes a full pass through the model on specialized chips in a data center. That takes electricity, whose emissions depend on how the local grid generates power. It also takes water in two places: data centers evaporate water to cool their chips, and power plants evaporate water to cool their steam. For US data centers the power plant is the larger of the two by about twelve times, according to a Lawrence Berkeley National Laboratory report.
+A language model ("AI") writes its reply one token (a word or piece of a word) at a time, and every token takes a full pass through the model on specialized hardware in a data center. That process uses electricity, whose generation creates emissions in accordance with how the local energy grid generates power. Using a language model also requires water, in two places: data centers evaporate water to cool their hardware, and power plants evaporate water to cool their steam. For US data centers the power plant is the larger of the two by about twelve times, according to a Lawrence Berkeley National Laboratory report.
 
-A coding agent is the same kind of model placed in a loop with tools: it runs code, reads the result, and decides what to do next. On every turn it re-reads everything done so far, so one task can process far more tokens than one chat reply. That is how the escape rooms were built, over hundreds of agent sessions.
+A coding agent, which is what assisted with creating the escape rooms linked in this book, is a language model placed in a loop with tools: it runs code, reads the result, and decides what to do next. On every turn it re-reads everything done so far. This means that a coding agent completing one task can process far more tokens than one chat reply. That is how the escape rooms were built, using many agent sessions.
 
-## the impact explorer {-}
+## AI use impacts {-}
 
-The explorer puts AI use on the same scale as everyday activities. The tabs switch between carbon dioxide equivalents (CO2e, in kilograms) and water (in liters), **Log scale** spaces the axis by powers of ten, and clicking a row lists its sources. Orange rows come from this course and purple rows are AI and data centers beyond it. Each bar spans a low and a high estimate and the tick marks a central value. A wide bar means the answer depends on details nobody has pinned down.
+The data explorer below puts AI use on the same scale as everyday activities. The tabs switch between carbon dioxide equivalents (CO2e, in kilograms) and water (in liters), **Log scale** spaces the axis by powers of ten, and clicking a row lists its sources. Orange rows come from this course and purple rows are AI and data centers beyond it. Each bar spans a low and a high estimate and the tick marks a central value. A wide bar means the answer depends on details that are unclear or difficult to calculate.
 
 <iframe src="/integrated_bioanalytics/impact_explorer.html" title="Impact Explorer" style="width:100%;height:1000px;border:0;" loading="lazy"></iframe>
 
-Three things stand out.
+To me, three things stand out:
 
-- **One person's chat use is small.** A hundred chatbot prompts come to about 0.01 to 0.13 kg CO2e, less than a single clothes-dryer cycle (about 0.9 kg). A 1/3-lb hamburger is about 15 kg for beef from beef herds (about 5 kg from dairy herds), and a return flight from Duluth to Los Angeles roughly 460 kg of CO2 from the fuel alone.
-- **Agent work is heavier.** One average agent session from building the rooms is about 0.23 kg, as much as roughly 1,400 prompts, and months of sessions add up (below).
-- **The biggest rows run without anyone deciding to run them.** A laboratory fume hood pulls heated air out through the roof around the clock. In a Duluth winter one hood comes to about 19 metric tons of CO2e a year (9 to 25 tons depending on the hood), more than one American's yearly CO2. Hoods exist for an essential purpose, safety; the point is proportion. A pre-1950 house heated with gas through a Duluth winter is about 4.5 tons, and a -80 °C freezer 0.8 to 3 tons.
+- **One person's chat use is small.** A hundred chatbot prompts come to about 0.01 to 0.13 kg CO2e, less than a single clothes-dryer cycle (about 0.9 kg). A 1/3-lb hamburger is about 15 kg for beef from beef herds (about 5 kg from dairy herds), and a return flight from Duluth to Los Angeles about 600 kg CO2e (500 to 700, by Google Flights' estimate).
+- **Coding agent work is more impactful.** One average agent session from building the rooms is about 0.23 kg, as much as roughly 1,400 prompts, and months of sessions add up (see below).
+- **The biggest rows run without anyone deciding to run them.** A laboratory fume hood pulls heated air out through the roof around the clock. In a Duluth winter one hood comes to about 19 metric tons of CO2e a year (9 to 25 tons depending on the hood), more than one American's yearly CO2. I’m not arguing against fume hoods: they exist for an essential purpose, safety. My point is proportion. A pre-1950 house (like the one I live in) heated with gas through a Duluth winter is about 4.5 tons, and a -80 °C freezer 0.8 to 3 tons.
+
+The explorer needs a log scale because its rows span more than ten powers of ten. The two charts below use an ordinary (linear) axis instead, by rescaling each row to an amount of similar size: one escape room rather than all of them, a one-way flight, a fume hood for a week rather than a year, and AI use in the tens of thousands. Each value is the explorer's figure multiplied by the amount named, so it can be checked against the explorer above. Rows are ordered by their central estimate, and each bar spans the low and high estimates.
+
+```{r fig.align='center', echo=FALSE, out.width = "100%", fig.cap = "Building one escape room, in kilograms of CO2e, beside everyday and laboratory activities rescaled to a similar size. Dots mark central estimates and bars span low to high estimates."}
+knitr:::include_graphics('https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_compare_co2.png', dpi = NA)
+```
+
+```{r fig.align='center', echo=FALSE, out.width = "100%", fig.cap = "Building one escape room, in liters of water consumed, beside everyday and laboratory activities rescaled to a similar size. Dots mark central estimates and bars span low to high estimates."}
+knitr:::include_graphics('https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_compare_water.png', dpi = NA)
+```
 
 #### concept check {-}
 
@@ -54,7 +64,7 @@ The explorer's data are loaded here as `impact_explorer`. Fill in the blank with
 
 ## water: withdrawn or consumed {-}
 
-The water tab has two views, because water statistics use two measures. **Withdrawn** water is all the water taken from a river, lake or aquifer. **Consumed** water is the part that does not go back: evaporated, built into a product, or taken up by a crop. A single-pass condenser on tap water withdraws about 400 liters in an eight-hour day, but almost none of it is consumed, because it runs down the drain to a treatment plant and is returned. A cooling tower is the opposite: much of its water leaves as vapor. US power plants withdraw about 44 liters per kilowatt-hour but consume only about 3. Lab rows appear only in the withdrawn view, because no source gives a consumed figure for lab tap water. For food, the explorer counts only irrigation water (the "blue" water footprint), not the rain that falls on fields, which is how a single burger gets quoted at over 2,000 liters.
+The water tab has two views, because water statistics use two measures. **Withdrawn** water is all the water taken from a river, lake, or aquifer. **Consumed** water is the part that does not go back: evaporated, built into a product, or taken up by a crop. A single-pass condenser, like those used in standard organic chemistry labs, on tap water withdraws about 400 liters in an eight-hour day, but almost none of it is consumed, because it runs down the drain to a treatment plant and is returned. A cooling tower is the opposite: much of its water leaves as vapor. US power plants withdraw about 44 liters per kilowatt-hour but consume only about 3. Rows for scientific laboratories appear only in the withdrawn view, because I could not find a source that gives a 'consumed' figure for lab tap water. For food, the explorer counts only irrigation water (the "blue" water footprint), not the rain that falls on fields.
 
 Published figures for the water behind one chatbot reply disagree by about a hundredfold, because they count different things and assume different energy per reply:
 
@@ -64,9 +74,9 @@ Published figures for the water behind one chatbot reply disagree by about a hun
 | Li and colleagues, GPT-3 reply (2025 version) | about 17 mL | cooling plus power-plant water |
 | Mistral, 400-token reply (2025) | 45 mL | inference plus server manufacture |
 
-Google's and Mistral's figures are company disclosures and Li and colleagues' is a model; none has been independently audited. Adding power-plant water to Google's figure gives about 1 mL. Most of the remaining gap to 17 mL is energy per reply: Li and colleagues modeled about 4 watt-hours for a GPT-3 reply (2023), while Google reported about 0.24 watt-hours for a median Gemini prompt (2025).
+Google's and Mistral's figures are company disclosures and Li and colleagues' is a model; none of these has been independently audited. Adding power plant water to Google's figure gives about 1 mL total. Most of the remaining gap to 17 mL is energy per reply, as Li and colleagues modeled about 4 watt-hours for a GPT-3 reply (2023), while Google reported about 0.24 watt-hours for a median Gemini prompt (2025).
 
-On the water tab the pattern from carbon repeats, and much of it is in chemistry buildings. A water aspirator withdraws about 7,300 liters in an eight-hour day, an older autoclave left tempering its condensate about 11,000 liters a day, and one condenser-day withdraws as much as roughly 36,000 Gemini prompts (power-plant water included, by our estimate). Much of that lab water returns to the river or lake, and the devices do real work. Still, in withdrawn terms the water attached to AI is often smaller than the water used without noticing, so the place to start saving water in a chemistry building is a recirculating chiller or a vacuum pump, not a chatbot.
+On the water tab, we can see a highly similar pattern to the one we saw for carbon, with much of that pattern in chemistry buildings. A water aspirator withdraws about 7,300 liters in an eight-hour day, an older autoclave left tempering its condensate about 11,000 liters a day, and one condenser-day (like an overnight reflux reaction) withdraws as much as roughly 36,000 Gemini prompts (power-plant water included, by this work's estimate). Much of that lab water returns to the river or lake. Still, in withdrawn terms the water attached to AI is often smaller than the water used without noticing, so the place to start saving water in a chemistry building is a recirculating chiller or a vacuum pump, not a chatbot.
 
 #### concept check {-}
 
@@ -79,9 +89,68 @@ On the water tab the pattern from carbon repeats, and much of it is in chemistry
 
 <hr>
 
-## what it cost to build the escape rooms {-}
+## how the escape rooms are built {-}
 
-We estimated the electricity used to build every escape room to date: image generation, video rendering on the lab's own computer, and the agent sessions that wrote and tested the code. Image and video counts were measured (the image count is a floor) and the lab computer's power partly measured; energy per image and per agent token were modeled, because no provider publishes them. Training the models and manufacturing chips and data centers are outside this boundary. Electricity was converted at the EPA's figure for the northern Minnesota grid (0.42 kg CO2e per kWh) and the US-average power-plant water consumption (about 3.1 liters per kWh), plus on-site cooling for the cloud work.
+Each escape room in this book went through the steps below. Coding agents did most of the writing and checking, an image model and a video model made the art, and I chose or approved the work at every step marked *I review*. Nearly every step adds to one file per scenario, `scenario.json`, which grows from a one-paragraph escape into the complete game the player engine reads.
+
+<style>
+.erflow{font-size:0.92em;line-height:1.35;margin:1.2em 0;}
+.erflow .legend{display:flex;flex-wrap:wrap;gap:.5em;margin-bottom:.8em;}
+.erflow .tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.8em;font-weight:600;margin:2px 3px 2px 0;white-space:nowrap;}
+.erflow .t-agent{background:#e3eefa;color:#1f4f82;}
+.erflow .t-model{background:#fbe6d4;color:#8a4310;}
+.erflow .t-check{background:#ececec;color:#333;}
+.erflow .t-me{background:#dcefd9;color:#245d1f;border:1px solid #6aa862;}
+.erflow .phase{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.8em;color:#8c8c8c;margin:1.1em 0 .35em;}
+.erflow .step{display:flex;gap:.7em;border:1px solid #8c8c8c;border-left:6px solid var(--c);border-radius:6px;padding:.55em .75em;background:rgba(128,128,128,.06);}
+.erflow .num{flex:0 0 1.8em;height:1.8em;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.erflow .body b.title{font-size:1.05em;}
+.erflow .body p{margin:.2em 0;}
+.erflow .arrow{text-align:center;color:#888;font-size:1.2em;line-height:1.1;margin:.1em 0;}
+.erflow .aside{border:1px dashed #999;border-radius:6px;padding:.5em .75em;margin:.4em 0 .4em 2.6em;font-size:.95em;}
+.erflow .pano{position:relative;margin:.5em 0 2.1em;}
+.erflow .pano img{width:100%;display:block;border-radius:4px;}
+.erflow .pano .pos{position:absolute;top:0;bottom:-1.4em;width:0;border-left:2px dashed rgba(255,255,255,.85);}
+.erflow .pano .pos span{position:absolute;bottom:0;transform:translateX(-50%);font-size:.72em;white-space:nowrap;background:#333;color:#fff;padding:0 4px;border-radius:3px;}
+</style>
+<div class="erflow">
+<div class="legend"><span class="tag t-agent">coding agent</span><span class="tag t-model">image or video model</span><span class="tag t-check">automated check</span><span class="tag t-me">I review</span></div>
+<div class="phase">Design: what the room teaches and where it happens</div>
+<div class="step" style="--c:#d9822b"><div class="num">1</div><div class="body"><b class="title">Pick the chapter and the technique</b><p>Each chapter gets a pair of rooms. The first test is practical: can the technique run in R inside a web browser (WebR)?</p><span class="tag t-agent">coding agent</span><span class="tag t-me">I review</span></div></div>
+<div class="arrow">&#9660;</div>
+<div class="step" style="--c:#d9822b"><div class="num">2</div><div class="body"><b class="title">Lock the escape</b><p>Check the inventories (below) so a new room does not repeat a setting, mood, way of traveling or puzzle, then write the final escape in exact detail before any puzzle exists. Everything later has to lead to it.</p><span class="tag t-agent">coding agent</span><span class="tag t-me">I review</span> <i>(I rewrite the escape until it is right)</i></div></div>
+<div class="aside"><b>The inventories.</b> Five running lists shared by every scenario: settings already used or still free, light and mood palettes, travel mechanics (16 so far), puzzle mechanics and the engine work each needs, and a backlog of premises. Each new scenario records what it claims. A sixth, generated file lists every scenario's id and build status.</div>
+<div class="arrow">&#9660;</div>
+<div class="step" style="--c:#d9822b"><div class="num">3</div><div class="body"><b class="title">Build the puzzle ladder</b><p>The analyses must escalate one move at a time. Every answer is re-derived from the dataset: the exact value, a single clear winner, and at least six wrong options drawn from the data itself. When real data will not give clean puzzles, the dataset is re-engineered.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">answer checks</span><span class="tag t-me">I review</span></div></div>
+<div class="arrow">&#9660;</div>
+<div class="step" style="--c:#d9822b"><div class="num">4</div><div class="body"><b class="title">Write the blueprint</b><p>A one-line story, the stakes, a clock, and one story beat for each puzzle. The agent proposes options and I choose.</p><span class="tag t-agent">coding agent</span><span class="tag t-me">I review</span></div></div>
+<div class="arrow">&#9660;</div>
+<div class="step" style="--c:#d9822b"><div class="num">5</div><div class="body"><b class="title">Research the place and build the world</b><p>Research the real place, build a grey block model of the whole world, and paint aerial views of it, with an automated critic that flags and repairs bad paintings. I pick the master aerial, accept the world's look, and approve the opening text.</p><span class="tag t-agent">coding agent</span><span class="tag t-model">image model</span><span class="tag t-check">critic pass</span><span class="tag t-me">I review</span></div></div>
+<div class="aside"><b>Theme-park research.</b> First find what is really at the place, then ask what a theme park of that place would contain. The rule: every room should be somewhere a person would want to stand. The real place is also mined for doors, gates and ways to travel.</div>
+<div class="arrow">&#9660;</div>
+<div class="step" style="--c:#d9822b"><div class="num">6</div><div class="body"><b class="title">Lay out the rooms</b><p>Place each room as a viewpoint in the world, decide what each connection physically is (a door, a bridge, a lift), make every lock a visible object, and prove that no player can get stranded.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">no-strand proof</span><span class="tag t-me">I review</span></div></div>
+<div class="phase">Specification: everything written down before any art</div>
+<div class="step" style="--c:#5b9bd5"><div class="num">7</div><div class="body"><b class="title">Write a scene spec for each room</b><p>Each 360° room is described as a list of elements, each placed at one of seven positions around the viewer (below). A panel of five AI reviewers can reject a spec: rooms too alike, physics that does not work, connections that do not match, the wrong format, or too many clues. A final preflight check must pass before any art is made.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">five AI reviewers</span><span class="tag t-check">preflight</span></div></div>
+<div class="pano"><img src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_harvest_panorama.jpg" alt="The stack yard panorama from the Harvest scenario, unrolled, with the seven scene-spec positions marked">
+<div class="pos" style="left:8%"><span>far left</span></div><div class="pos" style="left:20%"><span>to the left</span></div><div class="pos" style="left:36%"><span>just left of center</span></div><div class="pos" style="left:50%"><span>dead ahead</span></div><div class="pos" style="left:64%"><span>just right of center</span></div><div class="pos" style="left:80%"><span>to the right</span></div><div class="pos" style="left:92%"><span>far right</span></div></div>
+<div class="aside"><b>The seven positions,</b> shown on the finished stack yard from the Harvest scenario, unrolled flat. Its spec begins: <i>"the gravel stack yard of an English experimental farm at harvest, among tall thatched corn ricks..."</i> The left and right edges are the same line, directly behind the viewer, so the spec keeps that seam on calm background.</div>
+<div class="arrow">&#9660;</div>
+<div class="step" style="--c:#5b9bd5"><div class="num">8</div><div class="body"><b class="title">Write the puzzle text</b><p>Every prompt, answer option, hint and feedback message, written before the art and tested by a "cold reader" who has not seen the design.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">cold-reader test</span></div></div>
+<div class="phase">Art: from words to a 360° scene</div>
+<div class="step" style="--c:#7fb77e"><div class="num">9</div><div class="body"><b class="title">Paint, check and animate each room</b><p>An image model (OpenAI's gpt-image) paints each room as a 3072 &times; 1024 panorama from its spec. Automated checks then test that the room is walkable, that the panorama wraps around with no visible seam, that the projection is right (judged by a small AI model), and that each object in the spec is actually depicted. A video model on the lab's DGX computer turns the accepted panorama into a short looping clip (water, smoke, light); glitchy or lifeless clips are re-rolled. Night and weather versions follow the same path.</p><span class="tag t-model">image model</span><span class="tag t-model">video model</span><span class="tag t-check">walkability</span><span class="tag t-check">seam</span><span class="tag t-check">projection</span><span class="tag t-me">I review</span> <i>(every panorama and every clip; nothing is used until I accept it)</i></div></div>
+<div class="phase">Finish and ship</div>
+<div class="step" style="--c:#8e7cc3"><div class="num">10</div><div class="body"><b class="title">Close out</b><p>Sounds and music for each room, doors, the debrief, and the key that grades completion codes. Tests pin every answer to the dataset, so an edit that breaks an answer fails.</p><span class="tag t-agent">coding agent</span><span class="tag t-check">test suites</span><span class="tag t-me">I review</span></div></div>
+<div class="arrow">&#9660;</div>
+<div class="step" style="--c:#8e7cc3"><div class="num">11</div><div class="body"><b class="title">Publish and play</b><p>The rooms are plain files on GitHub Pages, with no game server. A JavaScript player in your browser shows the 360° views, plays the clips and runs the puzzles, doors and map, and WebR runs real R on the scenario's dataset. Escaping writes a completion code into a PDF that you upload to Canvas. A room is published on Canvas only once its chapter is in this book.</p></div></div>
+</div>
+
+Most of these steps are text written and checked by coding agents, and in the central estimate about 90% of the build energy went to those agent sessions (see below). The image and video work makes up most of the rest.
+
+<hr>
+
+## escape room costs {-}
+
+Here, we have estimated the electricity used to build every escape room linked in this book: image generation, video rendering on the Busta lab's own computer, and the agent sessions that wrote and tested the code. Image and video counts were measured, and the lab computer's power partly measured (energy per image and per agent token were modeled, because no provider publishes them). Training the models and manufacturing chips and data centers are not included. Electricity was converted based on the EPA's figure for the northern Minnesota grid (0.42 kg CO2e per kWh) and the US-average power-plant water consumption (about 3.1 liters per kWh), plus on-site cooling for cloud computation.
 
 | | low | central | high |
 |---|---|---|---|
@@ -89,28 +158,77 @@ We estimated the electricity used to build every escape room to date: image gene
 | water consumed (L) | ~550 | ~2,900 | ~24,000 |
 | water withdrawn (L) | ~7,200 | ~34,000 | ~260,000 |
 
-In the central case about 90% of the energy went to agent work, which is also the least certain term, so the high case is about 35 times the low. The columns are scenarios, not hard limits. The central estimate is less than one Duluth to Los Angeles return flight (the high case is about three to five), about six days of one fume hood, and about three and a half cotton T-shirts' worth of consumed water. The rooms are also a one-time build used many times: with 20 to 25 students a year spending 30 to 60 minutes in each of the 20 live scenarios for ten years (about 2,000 to 5,000 student-hours), the build adds about 0.09 kg CO2e and 0.8 liters of water consumed per student-hour in the central case.
+In the central case about 90% of the energy went to agent work, which is also the least certain term, so the high case is about 35 times the low. The columns are scenarios, not hard limits. The central estimate is about half of one Duluth to Los Angeles return flight (the high case is about four), about six days of one fume hood, and about three and a half cotton T-shirts' worth of consumed water. The rooms are also a one-time build used many times: with 20 to 25 students a year spending 30 to 60 minutes in each of the 20 live scenarios for ten years (about 2,000 to 5,000 student-hours), the build adds about 0.09 kg CO2e and 0.8 liters of water consumed per student-hour in the central case.
 
 ## offsets {-}
 
-I will offset the build, sized to the top of the full assumption grid, beyond the table's high column (about 6 metric tons of CO2e and 61,500 liters of water), rounded up.
+To compensate for the water and energy use of building the escape rooms linked in this book, I donated money to (purchased offsets from) carbon and water offset programs sized to the worst case of every assumption, beyond the high column above, using the Lawrence Berkeley National Laboratory's higher power-plant water factor for data center electricity (4.5 liters per kWh): about 6 metric tons of CO2e and 81,000 liters of water, rounded up.
 
-- **Carbon: about 6.4 metric tons CO2e**, through Terrapass, whose projects are registered with verified registries such as Verra, the American Carbon Registry and the Climate Action Reserve.
-- **Water: 17 Water Restoration Certificates** from the Bonneville Environmental Foundation, each of which pays to return 1,000 gallons to a freshwater source in need (about 64,000 liters in all).
+- **Carbon: 14,000 pounds (about 6.4 metric tons) of CO2e**, through Terrapass, whose projects are registered with verified registries such as Verra, the American Carbon Registry and the Climate Action Reserve.
+- **Water: 22 Water Restoration Certificates** from the Bonneville Environmental Foundation, each of which pays to return 1,000 gallons to a freshwater source in need (about 83,000 liters in all).
 
-Offsets are a backstop, not a license, and their quality varies. West and colleagues found that only about 6% of the forest-protection credits they examined were linked to real, additional reductions in deforestation, and a water certificate restores flow in some stressed watershed, not where the electricity's water was used.
+I acknowledge that offsets are a backstop, not a license to consume, and their quality varies. West and colleagues found that only about 6% of the forest-protection credits they examined were linked to real, additional reductions in deforestation, and a water certificate restores flow in some stressed watershed, not necessarily where the electricity's water was used.
 
 ## the bigger picture {-}
 
-None of this means the concern about AI is overblown. It is about scale. The International Energy Agency estimates that data centers used about 1.5% of the world's electricity in 2024 and projects more than a doubling by 2030, with AI growing fastest. US data centers used about 4.4% of the nation's electricity in 2023, and consumed about 66 billion liters of water on site and nearly 800 billion liters at power plants.
+None of my presentation above means the concern about AI is overblown. Those concerns are about scale, and they are real. The International Energy Agency estimates that data centers used about 1.5% of the world's electricity in 2024 and projects more than a doubling by 2030, with AI growing fastest. US data centers used about 4.4% of the nation's electricity in 2023, and consumed about 66 billion liters of water on site and nearly 800 billion liters at power plants.
 
 Water adds a twist carbon does not have: location. A kilogram of CO2 warms the planet the same wherever it is emitted, but a liter drawn from Lake Superior (the Great Lakes hold about a fifth of the world's surface fresh water) is not a liter pumped from a falling aquifer in Arizona. Data centers are now being proposed near Duluth. In July 2026 Google told the Hermantown city council that its proposed site would not use evaporative cooling. Dry cooling generally trades water for electricity, and each extra kilowatt-hour consumes water at the power plant. A 2025 Minnesota law requires the Department of Natural Resources to ensure that water-saving measures are considered, and conflicts with other water users addressed, when a data center would consume, or be supplied, more than 100 million gallons a year.
 
 ## why I think the escape rooms are worth it {-}
 
-This is a judgment, not a result. If the answer to the aggregate problem is clean energy and good policy, people have to carry it out: design the batteries, write and enforce the regulations, and check whether an emissions disclosure or an offset project's claims are true. That takes people comfortable measuring, modeling and reasoning with data. This course trains exactly that, and the escape rooms are the best way I have found to keep students practicing those skills for hours rather than minutes, shared by every cohort that plays them. I could have built simpler exercises with a smaller footprint. I believe the rooms buy more practice, for more students, over more years, and that the people this practice trains are part of how the larger problem gets solved. That belief has not been measured.
+The statistics above show that climate and water impacts of AI are an aggregate problem. Such problems are difficult to solve, and there are no clear answers. However, I believe that our hopes lie in clean energy and good energy and water policies. If those are what we must aim for to truly solve such problems, those are things that only people can carry out: we must design the batteries, write and enforce the regulations, and check whether an emissions disclosure or an offset project's claims are true. That sort of effort requires people with expertise in measuring, modeling, and reasoning with data. This course helps students develop exactly those skills, and the escape rooms are the best way I have found to keep students practicing those skills for hours rather than minutes. Yes, I could have built simpler exercises with a smaller footprint. However, I believe the rooms buy more practice, for more students, over more years, and that the people this practice trains are part of how the larger problem gets solved.
 
 <script type="module" src="/integrated_bioanalytics/webr-cell.js?v=5"></script>
+
+<hr>
+
+## datasets to explore {-}
+
+The four datasets below are real measurements and published compilations, lightly cleaned (columns renamed, units stated in each column name). Download each file, save it somewhere you can find it, and read it into RStudio with `read_csv()` and the file's path (see *data import* in the appendix chapter on installation). Each set of questions uses techniques from the chapters on wrangling, visualization, comparing means, regression models and dimensional reduction.
+
+### water used by power plants {-}
+
+[Download power_plant_water.csv](/integrated_bioanalytics/data/ai_climate/power_plant_water.csv){download="power_plant_water.csv"}
+
+Each row is one published estimate of the water a type of power plant uses per megawatt-hour of electricity, compiled by the National Renewable Energy Laboratory (Macknick and colleagues, 2012). `measure` says whether the value is water **withdrawn** or water **consumed**; `fuel`, `technology` and `cooling_system` describe the plant; `study` names the original source.
+
+1. Add a column converting `gallons_per_MWh` to liters per kilowatt-hour (1 gallon = 3.785 liters; 1 MWh = 1,000 kWh). Using only the consumption rows, which fuel has the highest median water consumption per kWh, and which two have almost none?
+2. Compare once-through and recirculating cooling twice: once for water withdrawn and once for water consumed. Plot each comparison, choose an appropriate test, and describe what happens. How does this explain why a power plant can return most of the water it takes in?
+3. Using only the consumption rows, compare consumption among the dry, hybrid, once-through, pond and recirculating cooling systems with a post hoc test. Which cooling system differs from the most others?
+
+### power drawn by the Busta lab GPU {-}
+
+[Download lab_gpu_power.csv](/integrated_bioanalytics/data/ai_climate/lab_gpu_power.csv){download="lab_gpu_power.csv"}
+
+Readings logged about every 10 seconds from the graphics processor (GPU) in the lab's DGX computer on November 20, 2026, during the video rendering used to build the escape rooms: the power the GPU alone drew (`gpu_power_watts`; the whole computer draws more) and how busy it was (`gpu_utilization_percent`).
+
+1. Plot power against time. How long does the record cover, and how many distinct states does the GPU appear to switch between?
+2. Label each reading as busy (utilization of 50% or more) or idle (5% or less), and compare the power drawn in the two states with an appropriate test. What is the mean power in each state?
+3. Build a linear regression of power on utilization. How many watts does each extra percentage point of utilization cost, and what power does the model predict at 100%? Looking at your plot from question 1, what is unusual about the spread of the predictor here?
+4. Treat each reading as lasting 10 seconds and add up the energy used over the whole record, in watt-hours. Using the northern Minnesota grid factor from this chapter (0.42 kg CO2e per kWh), how many grams of CO2e is that?
+
+### the footprint of foods {-}
+
+[Download food_footprints.csv](/integrated_bioanalytics/data/ai_climate/food_footprints.csv){download="food_footprints.csv"}
+
+Greenhouse gas emissions, freshwater withdrawals and land use per kilogram of 38 foods, from the global meta-analysis of Poore and Nemecek (2018), as published by Our World in Data. `origin` marks foods from animals and from plants.
+
+1. Which five foods have the highest greenhouse gas emissions per kilogram? How many times higher is beef from beef herds than tofu?
+2. Do animal foods emit more per kilogram than plant foods? Check whether each group is normally distributed, then choose and run the appropriate test.
+3. Footprints span several orders of magnitude, so take the log10 of all three. One food has a withdrawal of zero: which one, why might that be, and what does it do to a logarithm? After removing it, build two regressions: log water withdrawn on log emissions, and log land use on log emissions. Which footprint tracks emissions more closely?
+4. Run a PCA on the three log-transformed footprints. What do the loadings say Dim_1 represents? Which plant foods sit among the animal foods on Dim_1, and which food stands out on Dim_2?
+
+### how clean is each country's electricity? {-}
+
+[Download electricity_mix.csv](/integrated_bioanalytics/data/ai_climate/electricity_mix.csv){download="electricity_mix.csv"}
+
+For each country and year from 2000 to 2024 (countries generating at least 1 terawatt-hour a year), the carbon intensity of its electricity in grams of CO2e per kWh, its electricity use per person, its total generation, and the percentage of its electricity from each source, compiled by Our World in Data from the Ember and Energy Institute datasets.
+
+1. Filter to 2024. Which five countries have the cleanest and the dirtiest electricity? Where does the United States rank?
+2. For the United States, China, India, France, Germany, the United Kingdom, Poland and Canada, plot carbon intensity from 2000 to 2024. Then calculate each country's percentage change between 2000 and 2024. Which fell the most, and which barely changed?
+3. Using the 2024 rows, build a regression of carbon intensity on `coal_percent` alone, then on `coal_percent`, `gas_percent` and `oil_percent` together. How does r-squared change, and why does coal alone explain so little? (Hint: look at the countries with low coal but high carbon intensity.)
+4. Use the three-predictor model to predict the carbon intensity of each country from its mix. How close is the prediction for the United States, and what does each coefficient mean in grams of CO2e per kWh?
 
 <hr>
 
@@ -129,6 +247,7 @@ This is a judgment, not a result. If the answer to the aggregate problem is clea
 - US Department of Energy, [energy-efficient laboratory refrigerators and freezers](https://www.energy.gov/node/4310028), and Our World in Data, [CO2 emissions of the United States](https://ourworldindata.org/co2/country/united-states).
 - Poore and Nemecek (2018) via Our World in Data: [greenhouse gas emissions per kilogram of food](https://ourworldindata.org/grapher/ghg-per-kg-poore) and [freshwater withdrawals per kilogram of food](https://ourworldindata.org/grapher/water-withdrawals-per-kg-poore).
 - West and colleagues, *Science* 381:873 (2023), [doi:10.1126/science.ade3535](https://doi.org/10.1126/science.ade3535), summarized by the [University of Cambridge](https://www.energy.cam.ac.uk/news/millions-carbon-credits-are-generated-overestimating-forest-preservation).
+- Google Flights, [per-flight emissions estimate](https://www.google.com/travel/flights), Duluth to Los Angeles (250 to 350 kg CO2e one way, doubled for the return).
 - Terrapass, [carbon offsets for individuals and families](https://terrapass.com/product/productindividuals-families/).
 - Bonneville Environmental Foundation, [Water Restoration Certificate fact sheet](https://www.b-e-f.org/wrc-fact-sheet/).
 - Elsworth and colleagues (Google), [Measuring the environmental impact of delivering AI at Google scale](https://services.google.com/fh/files/misc/measuring_the_environmental_impact_of_delivering_ai_at_google_scale.pdf) (2025), and Google, [2025 Environmental Report](https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf).
@@ -141,4 +260,6 @@ This is a judgment, not a result. If the answer to the aggregate problem is clea
 - Clark, Horner and Harto, [Life cycle water consumption for shale gas and conventional natural gas](https://www.osti.gov/biblio/1395029-life-cycle-water-consumption-shale-gas-conventional-natural-gas) (*Environmental Science and Technology*, 2013), and Water Calculator, [The water footprint of energy](https://watercalculator.org/footprint/the-water-footprint-of-energy/).
 - US EPA, [Great Lakes facts and figures](https://www.epa.gov/greatlakes/great-lakes-facts-and-figures).
 - KQDS Fox21, [Google presents AUAR draft and talks water usage to Hermantown City Council](https://www.fox21online.com/news/local/google-presents-auar-draft-and-talks-water-usage-to-hermantown-city-council/article_707e9165-fb74-4cfe-97e8-27f1095b02be.html) (July 2026).
+- Macknick, Newmark, Heath and Hallett, [Operational water consumption and withdrawal factors for electricity generating technologies](https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802) (*Environmental Research Letters*, 2012); data from [OpenEI](https://data.openei.org/files/390/summarywaterfactorsopenei.xlsx).
+- Our World in Data, [energy dataset](https://github.com/owid/energy-data) (electricity data from Ember and the Energy Institute).
 - Minnesota Statutes, [section 103G.271](https://www.revisor.mn.gov/statutes/cite/103G.271) (water-use permits; subdivision 5b covers data centers, added in 2025).

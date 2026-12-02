@@ -1132,5 +1132,77 @@
     },
     "source_topic": "pks",
     "discovered": "2026-11-24"
+  },
+  {
+    "task_type": "enzyme",
+    "id": "enz_3a0fe93dfee9",
+    "title": "Chalcone Synthase-Mediated Flavonoid Biosynthesis Contributes to Cassava Resistance to Phenacoccus manihoti",
+    "authors": "Wei Guo; Xiao Liang; Yue Geng; Ying Liu; Chunling Wu; Jiajia Zhao; Xingkui An; Mufeng Wu; Hanhong Xu; Huipeng Pan; Qing Chen",
+    "journal": "Insects",
+    "year": 2026,
+    "doi": "10.3390/insects17111131",
+    "link": "https://doi.org/10.3390/insects17111131",
+    "abstract": "Flavonoids are known to contribute to plant defense against herbivorous insects in a variety of systems, but their specific role in cassava (Manihot esculenta) resistance to the cassava mealybug (Phenacoccus manihoti) has remained unclear. Through expression profiling of nine flavonoid biosynthesis genes in high-resistance and high-susceptibility cassava varieties, chalcone synthase (CHS) was identified as the most differentially expressed candidate. Virus-induced gene silencing (VIGS) of CHS in the high-resistance variety C1115 led to a 67.5% reduction in CHS transcript levels, a 60.6% decrease in enzyme content, and a 29.7% decline in total flavonoid content. This was accompanied by the suppressed expression of downstream genes CHI and LAR. Silenced plants showed increased leaf damage and a higher pest index, effectively rendering the resistant phenotype susceptible. Furthermore, mealybugs feeding on these plants exhibited a 1.3-fold increase in their net reproductive rate. These results indicate that CHS-dependent flavonoid accumulation is one of the components required for resistance to P. manihoti in the high-resistance variety C1115, and identify CHS as a promising candidate target for marker-assisted breeding.",
+    "prefill": {
+      "enzyme_name": "chalcone synthase (CHS)",
+      "product": "flavonoids",
+      "doi": "doi:10.3390/insects17111131"
+    },
+    "source_topic": "pks",
+    "discovered": "2026-12-01"
+  },
+  {
+    "task_type": "enzyme",
+    "id": "enz_e9cf95916ff3",
+    "title": "A Baltic Sea microbiome-derived Type III polyketide synthase produces host-protective alkylresorcinols in E. coli",
+    "authors": "Susana López-Gutiérrez; Laura Angélica Espinosa-Barrera; Arianna Soto-Hernández; Holber Zuleta‐Prada; Celia Bustos‐Brito; Cesar S. Cardona-Félix; José Utrilla; Beatriz Velazquez-Cruz; Yair Cárdenas‐Conejo; Jesús Alfredo Araujo‐León; Victor Aguilar‐Hernández; Juan Alberto Osuna-Castro; Baldomero Esquivel; Hugo Serrano‐Posada; Sara Centeno‐Leija",
+    "journal": "PLoS ONE",
+    "year": 2026,
+    "doi": "10.1371/journal.pone.0361965",
+    "link": "https://doi.org/10.1371/journal.pone.0361965",
+    "abstract": "Marine microorganisms are a prolific source of novel polyketide synthases (PKSs) that generate structurally diverse and functional polyketides. Here, we identify a novel type III PKS, ArsMB, from Pontimonas sp. via metagenomic mining of a Baltic Sea microbiome. Heterologous expression of arsMB synthetic gene in an Escherichia coli host that lacks a native type III PKS, combined with a two-step strategy to boost acyl-CoA precursor availability in a glucose-mineral medium, enabled the in vivo synthesis of two cell-associated alkylresorcinols, identified by GC-MS as 5-pentadecyl-1,3-benzenediol (ars1) and 5-tridecyl-1,3-benzenediol (ars2). The product profile is consistent with a tetraketide alkylresorcinol biosynthetic pathway utilizing C16 and C14 acyl starter units, drawn from the host acyl-CoA pool. In agreement, AlphaFold2-based structural modeling predicts a Cys139/His275/Asn308 catalytic triad and a long hydrophobic substrate tunnel compatible with long-chain acyl starter units. E. coli producing the amphipathic cell-associated alkylresorcinols ars1/ars2 exhibited increased resistance to muralytic digestion by endolysins and to hydrogen peroxide. These findings expand the known repertoire of marine-derived type III PKSs and highlight the biotechnological potential of ArsMB-derived alkylresorcinols.",
+    "prefill": {
+      "enzyme_name": "ArsMB",
+      "product": "5-pentadecyl-1,3-benzenediol",
+      "doi": "doi:10.1371/journal.pone.0361965"
+    },
+    "source_topic": "pks",
+    "discovered": "2026-12-01"
+  },
+  {
+    "task_type": "enzyme",
+    "id": "enz_ac0c3f054f5c",
+    "title": "miR1919–MCD1 Regulation of Debneyol Biosynthesis in Nicotiana: Enzyme Organisation, Catalytic Evidence and the Limits of Substrate Channelling",
+    "authors": "Mateusz Labudda",
+    "journal": "International Journal of Molecular Sciences",
+    "year": 2026,
+    "doi": "10.3390/ijms27219951",
+    "link": "https://doi.org/10.3390/ijms27219951",
+    "abstract": "Debneyol biosynthesis in Nicotiana is regulated by the microRNA 1919 (miR1919)-miR1919-targeted cell death factor 1 (MCD1) module, but the mechanisms linking enzyme association to defence-metabolite output remain incompletely resolved. Although MCD1-dependent protein association and catalytic effects have been demonstrated, direct preferential transfer of 5-epi-aristolochene (5-EA) has not. This critical narrative review addresses this evidential gap by distinguishing biochemical pathway reconstruction, protein-interaction assays, enzyme kinetics, transcript responses, metabolite profiles and infection phenotypes, and compares their inferential scope with independent plant metabolic systems. Farnesyl diphosphate is converted via 5-EA and its epoxide to debneyol. In yeast microsomes, MCD1 increased the reported maximum reaction velocity of 5-EA epoxidase (EAE) from 18.07 to 30.24 nM s-1, whereas a separate coupled-enzyme assay produced approximately threefold more epoxide. Plant experiments also revealed altered debneyol-to-capsidiol ratios, transcript abundance and infection responses. The novel contribution of this review is a structured appraisal of what each experimental approach establishes and where competing explanations remain unresolved. Direct substrate channelling, transcription-independent branch selection and specific allosteric mechanisms remain unresolved; controlled intermediate-tracing, quantitative interaction and enzyme-abundance studies are needed to discriminate among them.",
+    "prefill": {
+      "enzyme_name": "",
+      "product": "debneyol",
+      "doi": "doi:10.3390/ijms27219951"
+    },
+    "source_topic": "pks",
+    "discovered": "2026-12-01"
+  },
+  {
+    "task_type": "enzyme",
+    "id": "enz_91234ce9524c",
+    "title": "Detecting Local Structural Conservation in Flavonoid Biosynthesis Enzymes Using Convex Hull-Based Geometric Similarity",
+    "authors": "Guan-Yu Chen; Li-yu Daisy Liu1; Steven Hung-Hsi Wu; Yuh-Chyang Charng",
+    "journal": "Evolutionary Bioinformatics",
+    "year": 2026,
+    "doi": "10.1177/11769343261507495",
+    "link": "https://doi.org/10.1177/11769343261507495",
+    "abstract": "Background: Proteins often perform multiple distinct functions through conserved structural domains and motifs. While sequence based methods such as PROSITE are effective at identifying known functional domains, they are limited in detecting structurally conserved regions with low sequence conservation. A reliable method for identifying conserved local structural topologies from 3D protein structures is therefore required to predict potential functional domains. Results: The convex hull algorithm was used to identify potential flavonoid backbone recognition domains in enzymes of the flavonoid/anthocyanin biosynthesis pathway. The structures of ten enzymes from this pathway were predicted with AlphaFold2, and their structural quality and binding stability were validated using Ramachandran analysis and molecular docking analysis of 100 ns. The convex hull algorithm was then applied to build polyhedrons from 30-residue peptide segments using a sliding window approach. Polyhedrons are represented as triangular facets defined by three vertex residues. Two metrics, Shared Triangles (ST) and Adjacent Shared Triangles (AST), were calculated from these facets between two polyhedrons to assess structural similarity. Seven of the ten enzymes showed fully conserved topological similarity in two peptide segments. One segment falls within PROSITE pattern PS51471, and the other lies approximately 40-50 residues upstream. Both segments are hypothesized to be responsible for flavonoid backbone recognition. The upstream segment was not identified by PROSITE pattern matching, suggesting it represents a structurally conserved region without sequence conservation, demonstrating the importance of incorporating structural information into functional annotation. Conclusions: The convex hull method identifies conserved local structural topologies by comparing polyhedrons. It is particularly suitable for analyzing exonized protein isoforms and detecting potentially novel functional domains.",
+    "prefill": {
+      "enzyme_name": "",
+      "product": "",
+      "doi": "doi:10.1177/11769343261507495"
+    },
+    "source_topic": "pks",
+    "discovered": "2026-12-01"
   }
 ]

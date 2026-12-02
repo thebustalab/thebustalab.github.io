@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- Dark mode is the default; apply it before paint unless the reader has opted into light --><script>
+    (function () {
+      try {
+        if (localStorage.getItem('ib-theme') !== 'light') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script><title>ai, climate and water | Integrated Bioanalytics</title>
+<meta name="author" content="Lucas Busta and members of the Busta lab">
+<meta name="description" content="Is AI bad for the climate, and for water? It is a good question, especially knowing that the escape rooms that serve as many of this course’s exercises were built with heavy help from AI models...">
+<meta name="generator" content="bookdown 0.46 with bs4_book()">
+<meta property="og:title" content="ai, climate and water | Integrated Bioanalytics">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Is AI bad for the climate, and for water? It is a good question, especially knowing that the escape rooms that serve as many of this course’s exercises were built with heavy help from AI models...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ai, climate and water | Integrated Bioanalytics">
+<meta name="twitter:description" content="Is AI bad for the climate, and for water? It is a good question, especially knowing that the escape rooms that serve as many of this course’s exercises were built with heavy help from AI models...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Lato-0.4.10/font.css" rel="stylesheet">
+<link href="libs/Roboto_Mono-0.4.10/font.css" rel="stylesheet">
+<link href="libs/Montserrat-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+<script>
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+      ga('create', 'UA-99618359-1', 'auto');
+      ga('send', 'pageview');
+
+    </script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><link rel="stylesheet" href="style/style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h2>
+        <a href="index.html" title="">Integrated Bioanalytics</a>
+      </h2>
+      <div class="d-flex">
+        <button id="dark-mode-toggle" class="btn btn-outline-primary ml-2 mt-1" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+      </div>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">WELCOME</a></li>
+<li class="book-part">DATA VISUALIZATION</li>
+<li><a class="" href="data-visualization-i.html">data visualization I</a></li>
+<li><a class="" href="data-visualization-ii.html">data visualization II</a></li>
+<li class="book-part">EXPLORATORY ANALYSIS</li>
+<li><a class="" href="wrangling-and-summaries.html">wrangling and summaries</a></li>
+<li><a class="" href="distances-and-scaling.html">distances and scaling</a></li>
+<li><a class="" href="networks.html">networks</a></li>
+<li><a class="" href="hierarchical-clustering.html">hierarchical clustering</a></li>
+<li><a class="" href="flat-clustering.html">flat clustering</a></li>
+<li><a class="" href="dimensional-reduction.html">dimensional reduction</a></li>
+<li class="book-part">LINEAR MODELS</li>
+<li><a class="" href="comparing-means.html">comparing groups</a></li>
+<li><a class="" href="regression-models.html">regression models</a></li>
+<li><a class="" href="anova.html">analysis of variance</a></li>
+<li><a class="" href="classification-models.html">classification models</a></li>
+<li class="book-part">MODELS</li>
+<li><a class="" href="machine-learning.html">machine learning models</a></li>
+<li><a class="" href="language-models.html">language models</a></li>
+<li><a class="" href="protein-language-models.html">protein language models</a></li>
+<li class="book-part">SEQUENCE ANALYSIS</li>
+<li><a class="" href="homology.html">homology</a></li>
+<li><a class="" href="alignments.html">alignments</a></li>
+<li><a class="" href="phylogenies.html">phylogenies</a></li>
+<li><a class="" href="phylogenetic-analyses.html">phylogenetic analyses</a></li>
+<li class="book-part">ANALYTICAL REPORTS</li>
+<li><a class="" href="figures-captions.html">figures &amp; captions</a></li>
+<li><a class="" href="question-driven-report.html">question-driven report</a></li>
+<li class="book-part">APPENDIX</li>
+<li><a class="" href="installation.html">installation</a></li>
+<li><a class="" href="specialized-plots-and-maps.html">specialized plots and maps</a></li>
+<li><a class="active" href="ai-and-climate.html">ai, climate and water</a></li>
+<li><a class="" href="datasets.html">datasets</a></li>
+<li><a class="" href="r-faq.html">r faq</a></li>
+<li><a class="" href="templates.html">templates</a></li>
+<li><a class="" href="loading-analyzegcmsdata.html">loading analyzeGCMSdata</a></li>
+<li><a class="" href="using-analyzegcmsdata.html">using analyzeGCMSdata</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/thebustalab/thebustalab.github.io/tree/master/integrated_bioanalytics">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="ai-and-climate" class="section level1 unnumbered">
+<h1>ai, climate and water<a class="anchor" aria-label="anchor" href="#ai-and-climate"><i class="fas fa-link"></i></a>
+</h1>
+<div class="chapter-card">
+<div class="cc-title-slot">
+
+</div>
+<p><strong>Is AI bad for the climate, and for water?</strong> It is a good question, especially knowing that the escape rooms that serve as many of this course’s exercises were built with heavy help from AI models that wrote code, drew scenes and animated them, and verified answers to each puzzle. Every step in that process used electricity and water. This appendix explains where that cost comes from, puts it on the same scale as everyday and laboratory activities, estimates the total build cost, and sets that cost against the growing footprint of data centers. The chapter closes with an argument, not a calculation, for why the AI-enabled escape room exercises are worth it.</p>
+</div>
+<link rel="stylesheet" href="/integrated_bioanalytics/webr-cell.css?v=5">
+<script>
+window.WEBR_CELL_CONFIG = { packages: ["dplyr","ggplot2","readr"], datasets: [{ name: "impact_explorer", url: "/integrated_bioanalytics/data/impact_explorer.csv" }], setup: "suppressMessages({library(dplyr); library(ggplot2); library(readr)})" };
+</script><div id="models-and-ai" class="section level2 unnumbered">
+<h2>models and AI<a class="anchor" aria-label="anchor" href="#models-and-ai"><i class="fas fa-link"></i></a>
+</h2>
+<p>A language model (“AI”) writes its reply one token (a word or piece of a word) at a time, and every token takes a full pass through the model on specialized hardware in a data center. That process uses electricity, whose generation creates emissions in accordance with how the local energy grid generates power. Using a language model also requires water, in two places: data centers evaporate water to cool their hardware, and power plants evaporate water to cool their steam. For US data centers the power plant is the larger of the two by about twelve times, according to a Lawrence Berkeley National Laboratory report.</p>
+<p>A coding agent, which is what assisted with creating the escape rooms linked in this book, is a language model placed in a loop with tools: it runs code, reads the result, and decides what to do next. On every turn it re-reads everything done so far. This means that a coding agent completing one task can process far more tokens than one chat reply. That is how the escape rooms were built, using many agent sessions.</p>
+</div>
+<div id="ai-use-impacts" class="section level2 unnumbered">
+<h2>AI use impacts<a class="anchor" aria-label="anchor" href="#ai-use-impacts"><i class="fas fa-link"></i></a>
+</h2>
+<p>The data explorer below puts AI use on the same scale as everyday activities. The tabs switch between carbon dioxide equivalents (CO2e, in kilograms) and water (in liters), <strong>Log scale</strong> spaces the axis by powers of ten, and clicking a row lists its sources. Orange rows come from this course and purple rows are AI and data centers beyond it. Each bar spans a low and a high estimate and the tick marks a central value. A wide bar means the answer depends on details that are unclear or difficult to calculate.</p>
+<iframe src="/integrated_bioanalytics/impact_explorer.html" title="Impact Explorer" style="width:100%;height:1000px;border:0;" loading="lazy">
+</iframe>
+<p>To me, three things stand out:</p>
+<ul>
+<li>
+<strong>One person’s chat use is small.</strong> A hundred chatbot prompts come to about 0.01 to 0.13 kg CO2e, less than a single clothes-dryer cycle (about 0.9 kg). A 1/3-lb hamburger is about 15 kg for beef from beef herds (about 5 kg from dairy herds), and a return flight from Duluth to Los Angeles about 600 kg CO2e (500 to 700, by Google Flights’ estimate).</li>
+<li>
+<strong>Coding agent work is more impactful.</strong> One average agent session from building the rooms is about 0.23 kg, as much as roughly 1,400 prompts, and months of sessions add up (see below).</li>
+<li>
+<strong>The biggest rows run without anyone deciding to run them.</strong> A laboratory fume hood pulls heated air out through the roof around the clock. In a Duluth winter one hood comes to about 19 metric tons of CO2e a year (9 to 25 tons depending on the hood), more than one American’s yearly CO2. I’m not arguing against fume hoods: they exist for an essential purpose, safety. My point is proportion. A pre-1950 house (like the one I live in) heated with gas through a Duluth winter is about 4.5 tons, and a -80 °C freezer 0.8 to 3 tons.</li>
+</ul>
+<p>The explorer needs a log scale because its rows span more than ten powers of ten. The two charts below use an ordinary (linear) axis instead, by rescaling each row to an amount of similar size: one escape room rather than all of them, a one-way flight, a fume hood for a week rather than a year, and AI use in the tens of thousands. Each value is the explorer’s figure multiplied by the amount named, so it can be checked against the explorer above. Rows are ordered by their central estimate, and each bar spans the low and high estimates.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-875"></span>
+<img src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_compare_co2.png" alt="Building one escape room, in kilograms of CO2e, beside everyday and laboratory activities rescaled to a similar size. Dots mark central estimates and bars span low to high estimates." width="100%"><p class="caption">
+Building one escape room, in kilograms of CO2e, beside everyday and laboratory activities rescaled to a similar size. Dots mark central estimates and bars span low to high estimates.
+</p>
+</div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-876"></span>
+<img src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_compare_water.png" alt="Building one escape room, in liters of water consumed, beside everyday and laboratory activities rescaled to a similar size. Dots mark central estimates and bars span low to high estimates." width="100%"><p class="caption">
+Building one escape room, in liters of water consumed, beside everyday and laboratory activities rescaled to a similar size. Dots mark central estimates and bars span low to high estimates.
+</p>
+</div>
+<div id="concept-check-71" class="section level4 unnumbered">
+<h4>concept check<a class="anchor" aria-label="anchor" href="#concept-check-71"><i class="fas fa-link"></i></a>
+</h4>
+<p>The explorer’s data are loaded here as <code>impact_explorer</code>. Fill in the blank with the ggplot2 scale function that spaces the x axis by powers of ten, then press Run.</p>
+<div class="webr-cell">
+<textarea class="webr-code">impact_explorer %&gt;%
+  filter(!is.na(co2_central)) %&gt;%
+  ggplot(aes(x = co2_central, y = reorder(activity, co2_central), color = category)) +
+  geom_point(size = 3) +
+  ____() +
+  labs(x = "kg CO2e (central value)", y = NULL)</textarea>
+</div>
+<div class="selfcheck" data-answer="1" data-explain="One fume hood comes to about 19,200 kg CO2e a year in the central case, or about 53 kg a day. Building all the escape rooms comes to about 320 kg in the central case, which is 320 / 53, or about six days of one hood.">
+<p class="scq">
+Self-check: using the central values, building all the escape rooms emits about as much CO2e as one fume hood running for how long?
+</p>
+<p><label><input type="radio"> About six hours</label>
+<label><input type="radio"> About six days</label>
+<label><input type="radio"> About six months</label>
+<label><input type="radio"> About six years</label></p>
+</div>
+<hr>
+</div>
+</div>
+<div id="water-withdrawn-or-consumed" class="section level2 unnumbered">
+<h2>water: withdrawn or consumed<a class="anchor" aria-label="anchor" href="#water-withdrawn-or-consumed"><i class="fas fa-link"></i></a>
+</h2>
+<p>The water tab has two views, because water statistics use two measures. <strong>Withdrawn</strong> water is all the water taken from a river, lake, or aquifer. <strong>Consumed</strong> water is the part that does not go back: evaporated, built into a product, or taken up by a crop. A single-pass condenser, like those used in standard organic chemistry labs, on tap water withdraws about 400 liters in an eight-hour day, but almost none of it is consumed, because it runs down the drain to a treatment plant and is returned. A cooling tower is the opposite: much of its water leaves as vapor. US power plants withdraw about 44 liters per kilowatt-hour but consume only about 3. Rows for scientific laboratories appear only in the withdrawn view, because I could not find a source that gives a ‘consumed’ figure for lab tap water. For food, the explorer counts only irrigation water (the “blue” water footprint), not the rain that falls on fields.</p>
+<p>Published figures for the water behind one chatbot reply disagree by about a hundredfold, because they count different things and assume different energy per reply:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>source</th>
+<th>water per reply</th>
+<th>what it counts</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Google, median Gemini prompt (2025)</td>
+<td>0.26 mL</td>
+<td>data-center cooling only</td>
+</tr>
+<tr class="even">
+<td>Li and colleagues, GPT-3 reply (2025 version)</td>
+<td>about 17 mL</td>
+<td>cooling plus power-plant water</td>
+</tr>
+<tr class="odd">
+<td>Mistral, 400-token reply (2025)</td>
+<td>45 mL</td>
+<td>inference plus server manufacture</td>
+</tr>
+</tbody>
+</table></div>
+<p>Google’s and Mistral’s figures are company disclosures and Li and colleagues’ is a model; none of these has been independently audited. Adding power plant water to Google’s figure gives about 1 mL total. Most of the remaining gap to 17 mL is energy per reply, as Li and colleagues modeled about 4 watt-hours for a GPT-3 reply (2023), while Google reported about 0.24 watt-hours for a median Gemini prompt (2025).</p>
+<p>On the water tab, we can see a highly similar pattern to the one we saw for carbon, with much of that pattern in chemistry buildings. A water aspirator withdraws about 7,300 liters in an eight-hour day, an older autoclave left tempering its condensate about 11,000 liters a day, and one condenser-day (like an overnight reflux reaction) withdraws as much as roughly 36,000 Gemini prompts (power-plant water included, by this work’s estimate). Much of that lab water returns to the river or lake. Still, in withdrawn terms the water attached to AI is often smaller than the water used without noticing, so the place to start saving water in a chemistry building is a recirculating chiller or a vacuum pump, not a chatbot.</p>
+<div id="concept-check-72" class="section level4 unnumbered">
+<h4>concept check<a class="anchor" aria-label="anchor" href="#concept-check-72"><i class="fas fa-link"></i></a>
+</h4>
+<div class="selfcheck" data-answer="1" data-explain="The condenser's tap water runs down the drain to a treatment plant and is returned, so it is withdrawn but very little of it is consumed. Because no source gives a consumed figure for lab tap water, the explorer shows the condenser only in the withdrawn view.">
+<p class="scq">
+Self-check: why does the single-pass condenser appear in the explorer’s withdrawn view but not its consumed view?
+</p>
+<p><label><input type="radio"> Condenser water is too small to show on the chart</label>
+<label><input type="radio"> Its water is returned through the drain, so little is consumed, and no source gives a consumed figure</label>
+<label><input type="radio"> Lab water is not counted as freshwater</label></p>
+</div>
+<hr>
+</div>
+</div>
+<div id="how-the-escape-rooms-are-built" class="section level2 unnumbered">
+<h2>how the escape rooms are built<a class="anchor" aria-label="anchor" href="#how-the-escape-rooms-are-built"><i class="fas fa-link"></i></a>
+</h2>
+<p>Each escape room in this book went through the steps below. Coding agents did most of the writing and checking, an image model and a video model made the art, and I chose or approved the work at every step marked <em>I review</em>. Nearly every step adds to one file per scenario, <code>scenario.json</code>, which grows from a one-paragraph escape into the complete game the player engine reads.</p>
+<style>
+.erflow{font-size:0.92em;line-height:1.35;margin:1.2em 0;}
+.erflow .legend{display:flex;flex-wrap:wrap;gap:.5em;margin-bottom:.8em;}
+.erflow .tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:.8em;font-weight:600;margin:2px 3px 2px 0;white-space:nowrap;}
+.erflow .t-agent{background:#e3eefa;color:#1f4f82;}
+.erflow .t-model{background:#fbe6d4;color:#8a4310;}
+.erflow .t-check{background:#ececec;color:#333;}
+.erflow .t-me{background:#dcefd9;color:#245d1f;border:1px solid #6aa862;}
+.erflow .phase{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.8em;color:#8c8c8c;margin:1.1em 0 .35em;}
+.erflow .step{display:flex;gap:.7em;border:1px solid #8c8c8c;border-left:6px solid var(--c);border-radius:6px;padding:.55em .75em;background:rgba(128,128,128,.06);}
+.erflow .num{flex:0 0 1.8em;height:1.8em;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.erflow .body b.title{font-size:1.05em;}
+.erflow .body p{margin:.2em 0;}
+.erflow .arrow{text-align:center;color:#888;font-size:1.2em;line-height:1.1;margin:.1em 0;}
+.erflow .aside{border:1px dashed #999;border-radius:6px;padding:.5em .75em;margin:.4em 0 .4em 2.6em;font-size:.95em;}
+.erflow .pano{position:relative;margin:.5em 0 2.1em;}
+.erflow .pano img{width:100%;display:block;border-radius:4px;}
+.erflow .pano .pos{position:absolute;top:0;bottom:-1.4em;width:0;border-left:2px dashed rgba(255,255,255,.85);}
+.erflow .pano .pos span{position:absolute;bottom:0;transform:translateX(-50%);font-size:.72em;white-space:nowrap;background:#333;color:#fff;padding:0 4px;border-radius:3px;}
+</style>
+<div class="erflow">
+<div class="legend">
+<span class="tag t-agent">coding agent</span><span class="tag t-model">image or video model</span><span class="tag t-check">automated check</span><span class="tag t-me">I review</span>
+</div>
+<div class="phase">
+Design: what the room teaches and where it happens
+</div>
+<div class="step" style="--c:#d9822b">
+<div class="num">
+1
+</div>
+<div class="body">
+<b class="title">Pick the chapter and the technique</b>
+<p>
+Each chapter gets a pair of rooms. The first test is practical: can the technique run in R inside a web browser (WebR)?
+</p>
+<span class="tag t-agent">coding agent</span><span class="tag t-me">I review</span>
+</div>
+</div>
+<div class="arrow">
+▼
+</div>
+<div class="step" style="--c:#d9822b">
+<div class="num">
+2
+</div>
+<div class="body">
+<b class="title">Lock the escape</b>
+<p>
+Check the inventories (below) so a new room does not repeat a setting, mood, way of traveling or puzzle, then write the final escape in exact detail before any puzzle exists. Everything later has to lead to it.
+</p>
+<span class="tag t-agent">coding agent</span><span class="tag t-me">I review</span> <i>(I rewrite the escape until it is right)</i>
+</div>
+</div>
+<div class="aside">
+<b>The inventories.</b> Five running lists shared by every scenario: settings already used or still free, light and mood palettes, travel mechanics (16 so far), puzzle mechanics and the engine work each needs, and a backlog of premises. Each new scenario records what it claims. A sixth, generated file lists every scenario’s id and build status.
+</div>
+<div class="arrow">
+▼
+</div>
+<div class="step" style="--c:#d9822b">
+<div class="num">
+3
+</div>
+<div class="body">
+<b class="title">Build the puzzle ladder</b>
+<p>
+The analyses must escalate one move at a time. Every answer is re-derived from the dataset: the exact value, a single clear winner, and at least six wrong options drawn from the data itself. When real data will not give clean puzzles, the dataset is re-engineered.
+</p>
+<span class="tag t-agent">coding agent</span><span class="tag t-check">answer checks</span><span class="tag t-me">I review</span>
+</div>
+</div>
+<div class="arrow">
+▼
+</div>
+<div class="step" style="--c:#d9822b">
+<div class="num">
+4
+</div>
+<div class="body">
+<b class="title">Write the blueprint</b>
+<p>
+A one-line story, the stakes, a clock, and one story beat for each puzzle. The agent proposes options and I choose.
+</p>
+<span class="tag t-agent">coding agent</span><span class="tag t-me">I review</span>
+</div>
+</div>
+<div class="arrow">
+▼
+</div>
+<div class="step" style="--c:#d9822b">
+<div class="num">
+5
+</div>
+<div class="body">
+<b class="title">Research the place and build the world</b>
+<p>
+Research the real place, build a grey block model of the whole world, and paint aerial views of it, with an automated critic that flags and repairs bad paintings. I pick the master aerial, accept the world’s look, and approve the opening text.
+</p>
+<span class="tag t-agent">coding agent</span><span class="tag t-model">image model</span><span class="tag t-check">critic pass</span><span class="tag t-me">I review</span>
+</div>
+</div>
+<div class="aside">
+<b>Theme-park research.</b> First find what is really at the place, then ask what a theme park of that place would contain. The rule: every room should be somewhere a person would want to stand. The real place is also mined for doors, gates and ways to travel.
+</div>
+<div class="arrow">
+▼
+</div>
+<div class="step" style="--c:#d9822b">
+<div class="num">
+6
+</div>
+<div class="body">
+<b class="title">Lay out the rooms</b>
+<p>
+Place each room as a viewpoint in the world, decide what each connection physically is (a door, a bridge, a lift), make every lock a visible object, and prove that no player can get stranded.
+</p>
+<span class="tag t-agent">coding agent</span><span class="tag t-check">no-strand proof</span><span class="tag t-me">I review</span>
+</div>
+</div>
+<div class="phase">
+Specification: everything written down before any art
+</div>
+<div class="step" style="--c:#5b9bd5">
+<div class="num">
+7
+</div>
+<div class="body">
+<b class="title">Write a scene spec for each room</b>
+<p>
+Each 360° room is described as a list of elements, each placed at one of seven positions around the viewer (below). A panel of five AI reviewers can reject a spec: rooms too alike, physics that does not work, connections that do not match, the wrong format, or too many clues. A final preflight check must pass before any art is made.
+</p>
+<span class="tag t-agent">coding agent</span><span class="tag t-check">five AI reviewers</span><span class="tag t-check">preflight</span>
+</div>
+</div>
+<div class="pano">
+<img src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_harvest_panorama.jpg" alt="The stack yard panorama from the Harvest scenario, unrolled, with the seven scene-spec positions marked"><div class="pos" style="left:8%">
+<span>far left</span>
+</div>
+<div class="pos" style="left:20%">
+<span>to the left</span>
+</div>
+<div class="pos" style="left:36%">
+<span>just left of center</span>
+</div>
+<div class="pos" style="left:50%">
+<span>dead ahead</span>
+</div>
+<div class="pos" style="left:64%">
+<span>just right of center</span>
+</div>
+<div class="pos" style="left:80%">
+<span>to the right</span>
+</div>
+<div class="pos" style="left:92%">
+<span>far right</span>
+</div>
+</div>
+<div class="aside">
+<b>The seven positions,</b> shown on the finished stack yard from the Harvest scenario, unrolled flat. Its spec begins: <i>“the gravel stack yard of an English experimental farm at harvest, among tall thatched corn ricks…”</i> The left and right edges are the same line, directly behind the viewer, so the spec keeps that seam on calm background.
+</div>
+<div class="arrow">
+▼
+</div>
+<div class="step" style="--c:#5b9bd5">
+<div class="num">
+8
+</div>
+<div class="body">
+<b class="title">Write the puzzle text</b>
+<p>
+Every prompt, answer option, hint and feedback message, written before the art and tested by a “cold reader” who has not seen the design.
+</p>
+<span class="tag t-agent">coding agent</span><span class="tag t-check">cold-reader test</span>
+</div>
+</div>
+<div class="phase">
+Art: from words to a 360° scene
+</div>
+<div class="step" style="--c:#7fb77e">
+<div class="num">
+9
+</div>
+<div class="body">
+<b class="title">Paint, check and animate each room</b>
+<p>
+An image model (OpenAI’s gpt-image) paints each room as a 3072 × 1024 panorama from its spec. Automated checks then test that the room is walkable, that the panorama wraps around with no visible seam, that the projection is right (judged by a small AI model), and that each object in the spec is actually depicted. A video model on the lab’s DGX computer turns the accepted panorama into a short looping clip (water, smoke, light); glitchy or lifeless clips are re-rolled. Night and weather versions follow the same path.
+</p>
+<span class="tag t-model">image model</span><span class="tag t-model">video model</span><span class="tag t-check">walkability</span><span class="tag t-check">seam</span><span class="tag t-check">projection</span><span class="tag t-me">I review</span> <i>(every panorama and every clip; nothing is used until I accept it)</i>
+</div>
+</div>
+<div class="phase">
+Finish and ship
+</div>
+<div class="step" style="--c:#8e7cc3">
+<div class="num">
+10
+</div>
+<div class="body">
+<b class="title">Close out</b>
+<p>
+Sounds and music for each room, doors, the debrief, and the key that grades completion codes. Tests pin every answer to the dataset, so an edit that breaks an answer fails.
+</p>
+<span class="tag t-agent">coding agent</span><span class="tag t-check">test suites</span><span class="tag t-me">I review</span>
+</div>
+</div>
+<div class="arrow">
+▼
+</div>
+<div class="step" style="--c:#8e7cc3">
+<div class="num">
+11
+</div>
+<div class="body">
+<b class="title">Publish and play</b>
+<p>
+The rooms are plain files on GitHub Pages, with no game server. A JavaScript player in your browser shows the 360° views, plays the clips and runs the puzzles, doors and map, and WebR runs real R on the scenario’s dataset. Escaping writes a completion code into a PDF that you upload to Canvas. A room is published on Canvas only once its chapter is in this book.
+</p>
+</div>
+</div>
+</div>
+<p>Most of these steps are text written and checked by coding agents, and in the central estimate about 90% of the build energy went to those agent sessions (see below). The image and video work makes up most of the rest.</p>
+<hr>
+</div>
+<div id="escape-room-costs" class="section level2 unnumbered">
+<h2>escape room costs<a class="anchor" aria-label="anchor" href="#escape-room-costs"><i class="fas fa-link"></i></a>
+</h2>
+<p>Here, we have estimated the electricity used to build every escape room linked in this book: image generation, video rendering on the Busta lab’s own computer, and the agent sessions that wrote and tested the code. Image and video counts were measured, and the lab computer’s power partly measured (energy per image and per agent token were modeled, because no provider publishes them). Training the models and manufacturing chips and data centers are not included. Electricity was converted based on the EPA’s figure for the northern Minnesota grid (0.42 kg CO2e per kWh) and the US-average power-plant water consumption (about 3.1 liters per kWh), plus on-site cooling for cloud computation.</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th></th>
+<th>low</th>
+<th>central</th>
+<th>high</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>CO2e (kg)</td>
+<td>69</td>
+<td>~320</td>
+<td>~2,400</td>
+</tr>
+<tr class="even">
+<td>water consumed (L)</td>
+<td>~550</td>
+<td>~2,900</td>
+<td>~24,000</td>
+</tr>
+<tr class="odd">
+<td>water withdrawn (L)</td>
+<td>~7,200</td>
+<td>~34,000</td>
+<td>~260,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the central case about 90% of the energy went to agent work, which is also the least certain term, so the high case is about 35 times the low. The columns are scenarios, not hard limits. The central estimate is about half of one Duluth to Los Angeles return flight (the high case is about four), about six days of one fume hood, and about three and a half cotton T-shirts’ worth of consumed water. The rooms are also a one-time build used many times: with 20 to 25 students a year spending 30 to 60 minutes in each of the 20 live scenarios for ten years (about 2,000 to 5,000 student-hours), the build adds about 0.09 kg CO2e and 0.8 liters of water consumed per student-hour in the central case.</p>
+</div>
+<div id="offsets" class="section level2 unnumbered">
+<h2>offsets<a class="anchor" aria-label="anchor" href="#offsets"><i class="fas fa-link"></i></a>
+</h2>
+<p>To compensate for the water and energy use of building the escape rooms linked in this book, I donated money to (purchased offsets from) carbon and water offset programs sized to the worst case of every assumption, beyond the high column above, using the Lawrence Berkeley National Laboratory’s higher power-plant water factor for data center electricity (4.5 liters per kWh): about 6 metric tons of CO2e and 81,000 liters of water, rounded up.</p>
+<ul>
+<li>
+<strong>Carbon: 14,000 pounds (about 6.4 metric tons) of CO2e</strong>, through Terrapass, whose projects are registered with verified registries such as Verra, the American Carbon Registry and the Climate Action Reserve.</li>
+<li>
+<strong>Water: 22 Water Restoration Certificates</strong> from the Bonneville Environmental Foundation, each of which pays to return 1,000 gallons to a freshwater source in need (about 83,000 liters in all).</li>
+</ul>
+<p>I acknowledge that offsets are a backstop, not a license to consume, and their quality varies. West and colleagues found that only about 6% of the forest-protection credits they examined were linked to real, additional reductions in deforestation, and a water certificate restores flow in some stressed watershed, not necessarily where the electricity’s water was used.</p>
+</div>
+<div id="the-bigger-picture" class="section level2 unnumbered">
+<h2>the bigger picture<a class="anchor" aria-label="anchor" href="#the-bigger-picture"><i class="fas fa-link"></i></a>
+</h2>
+<p>None of my presentation above means the concern about AI is overblown. Those concerns are about scale, and they are real. The International Energy Agency estimates that data centers used about 1.5% of the world’s electricity in 2024 and projects more than a doubling by 2030, with AI growing fastest. US data centers used about 4.4% of the nation’s electricity in 2023, and consumed about 66 billion liters of water on site and nearly 800 billion liters at power plants.</p>
+<p>Water adds a twist carbon does not have: location. A kilogram of CO2 warms the planet the same wherever it is emitted, but a liter drawn from Lake Superior (the Great Lakes hold about a fifth of the world’s surface fresh water) is not a liter pumped from a falling aquifer in Arizona. Data centers are now being proposed near Duluth. In July 2026 Google told the Hermantown city council that its proposed site would not use evaporative cooling. Dry cooling generally trades water for electricity, and each extra kilowatt-hour consumes water at the power plant. A 2025 Minnesota law requires the Department of Natural Resources to ensure that water-saving measures are considered, and conflicts with other water users addressed, when a data center would consume, or be supplied, more than 100 million gallons a year.</p>
+</div>
+<div id="why-i-think-the-escape-rooms-are-worth-it" class="section level2 unnumbered">
+<h2>why I think the escape rooms are worth it<a class="anchor" aria-label="anchor" href="#why-i-think-the-escape-rooms-are-worth-it"><i class="fas fa-link"></i></a>
+</h2>
+<p>The statistics above show that climate and water impacts of AI are an aggregate problem. Such problems are difficult to solve, and there are no clear answers. However, I believe that our hopes lie in clean energy and good energy and water policies. If those are what we must aim for to truly solve such problems, those are things that only people can carry out: we must design the batteries, write and enforce the regulations, and check whether an emissions disclosure or an offset project’s claims are true. That sort of effort requires people with expertise in measuring, modeling, and reasoning with data. This course helps students develop exactly those skills, and the escape rooms are the best way I have found to keep students practicing those skills for hours rather than minutes. Yes, I could have built simpler exercises with a smaller footprint. However, I believe the rooms buy more practice, for more students, over more years, and that the people this practice trains are part of how the larger problem gets solved.</p>
+<script type="module" src="/integrated_bioanalytics/webr-cell.js?v=5"></script><hr>
+</div>
+<div id="datasets-to-explore" class="section level2 unnumbered">
+<h2>datasets to explore<a class="anchor" aria-label="anchor" href="#datasets-to-explore"><i class="fas fa-link"></i></a>
+</h2>
+<p>The four datasets below are real measurements and published compilations, lightly cleaned (columns renamed, units stated in each column name). Download each file, save it somewhere you can find it, and read it into RStudio with <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> and the file’s path (see <em>data import</em> in the appendix chapter on installation). Each set of questions uses techniques from the chapters on wrangling, visualization, comparing means, regression models and dimensional reduction.</p>
+<div id="water-used-by-power-plants" class="section level3 unnumbered">
+<h3>water used by power plants<a class="anchor" aria-label="anchor" href="#water-used-by-power-plants"><i class="fas fa-link"></i></a>
+</h3>
+<p><a href="/integrated_bioanalytics/data/ai_climate/power_plant_water.csv" download="power_plant_water.csv">Download power_plant_water.csv</a></p>
+<p>Each row is one published estimate of the water a type of power plant uses per megawatt-hour of electricity, compiled by the National Renewable Energy Laboratory (Macknick and colleagues, 2012). <code>measure</code> says whether the value is water <strong>withdrawn</strong> or water <strong>consumed</strong>; <code>fuel</code>, <code>technology</code> and <code>cooling_system</code> describe the plant; <code>study</code> names the original source.</p>
+<ol style="list-style-type: decimal">
+<li>Add a column converting <code>gallons_per_MWh</code> to liters per kilowatt-hour (1 gallon = 3.785 liters; 1 MWh = 1,000 kWh). Using only the consumption rows, which fuel has the highest median water consumption per kWh, and which two have almost none?</li>
+<li>Compare once-through and recirculating cooling twice: once for water withdrawn and once for water consumed. Plot each comparison, choose an appropriate test, and describe what happens. How does this explain why a power plant can return most of the water it takes in?</li>
+<li>Using only the consumption rows, compare consumption among the dry, hybrid, once-through, pond and recirculating cooling systems with a post hoc test. Which cooling system differs from the most others?</li>
+</ol>
+</div>
+<div id="power-drawn-by-the-busta-lab-gpu" class="section level3 unnumbered">
+<h3>power drawn by the Busta lab GPU<a class="anchor" aria-label="anchor" href="#power-drawn-by-the-busta-lab-gpu"><i class="fas fa-link"></i></a>
+</h3>
+<p><a href="/integrated_bioanalytics/data/ai_climate/lab_gpu_power.csv" download="lab_gpu_power.csv">Download lab_gpu_power.csv</a></p>
+<p>Readings logged about every 10 seconds from the graphics processor (GPU) in the lab’s DGX computer on November 20, 2026, during the video rendering used to build the escape rooms: the power the GPU alone drew (<code>gpu_power_watts</code>; the whole computer draws more) and how busy it was (<code>gpu_utilization_percent</code>).</p>
+<ol style="list-style-type: decimal">
+<li>Plot power against time. How long does the record cover, and how many distinct states does the GPU appear to switch between?</li>
+<li>Label each reading as busy (utilization of 50% or more) or idle (5% or less), and compare the power drawn in the two states with an appropriate test. What is the mean power in each state?</li>
+<li>Build a linear regression of power on utilization. How many watts does each extra percentage point of utilization cost, and what power does the model predict at 100%? Looking at your plot from question 1, what is unusual about the spread of the predictor here?</li>
+<li>Treat each reading as lasting 10 seconds and add up the energy used over the whole record, in watt-hours. Using the northern Minnesota grid factor from this chapter (0.42 kg CO2e per kWh), how many grams of CO2e is that?</li>
+</ol>
+</div>
+<div id="the-footprint-of-foods" class="section level3 unnumbered">
+<h3>the footprint of foods<a class="anchor" aria-label="anchor" href="#the-footprint-of-foods"><i class="fas fa-link"></i></a>
+</h3>
+<p><a href="/integrated_bioanalytics/data/ai_climate/food_footprints.csv" download="food_footprints.csv">Download food_footprints.csv</a></p>
+<p>Greenhouse gas emissions, freshwater withdrawals and land use per kilogram of 38 foods, from the global meta-analysis of Poore and Nemecek (2018), as published by Our World in Data. <code>origin</code> marks foods from animals and from plants.</p>
+<ol style="list-style-type: decimal">
+<li>Which five foods have the highest greenhouse gas emissions per kilogram? How many times higher is beef from beef herds than tofu?</li>
+<li>Do animal foods emit more per kilogram than plant foods? Check whether each group is normally distributed, then choose and run the appropriate test.</li>
+<li>Footprints span several orders of magnitude, so take the log10 of all three. One food has a withdrawal of zero: which one, why might that be, and what does it do to a logarithm? After removing it, build two regressions: log water withdrawn on log emissions, and log land use on log emissions. Which footprint tracks emissions more closely?</li>
+<li>Run a PCA on the three log-transformed footprints. What do the loadings say Dim_1 represents? Which plant foods sit among the animal foods on Dim_1, and which food stands out on Dim_2?</li>
+</ol>
+</div>
+<div id="how-clean-is-each-countrys-electricity" class="section level3 unnumbered">
+<h3>how clean is each country’s electricity?<a class="anchor" aria-label="anchor" href="#how-clean-is-each-countrys-electricity"><i class="fas fa-link"></i></a>
+</h3>
+<p><a href="/integrated_bioanalytics/data/ai_climate/electricity_mix.csv" download="electricity_mix.csv">Download electricity_mix.csv</a></p>
+<p>For each country and year from 2000 to 2024 (countries generating at least 1 terawatt-hour a year), the carbon intensity of its electricity in grams of CO2e per kWh, its electricity use per person, its total generation, and the percentage of its electricity from each source, compiled by Our World in Data from the Ember and Energy Institute datasets.</p>
+<ol style="list-style-type: decimal">
+<li>Filter to 2024. Which five countries have the cleanest and the dirtiest electricity? Where does the United States rank?</li>
+<li>For the United States, China, India, France, Germany, the United Kingdom, Poland and Canada, plot carbon intensity from 2000 to 2024. Then calculate each country’s percentage change between 2000 and 2024. Which fell the most, and which barely changed?</li>
+<li>Using the 2024 rows, build a regression of carbon intensity on <code>coal_percent</code> alone, then on <code>coal_percent</code>, <code>gas_percent</code> and <code>oil_percent</code> together. How does r-squared change, and why does coal alone explain so little? (Hint: look at the countries with low coal but high carbon intensity.)</li>
+<li>Use the three-predictor model to predict the carbon intensity of each country from its mix. How close is the prediction for the United States, and what does each coefficient mean in grams of CO2e per kWh?</li>
+</ol>
+<hr>
+</div>
+</div>
+<div id="sources" class="section level2 unnumbered">
+<h2>sources<a class="anchor" aria-label="anchor" href="#sources"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>International Energy Agency, <a href="https://www.iea.org/reports/energy-and-ai/executive-summary"><em>Energy and AI</em>, executive summary</a> (2025) and <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary"><em>Key Questions on Energy and AI</em>, executive summary</a> (2026).</li>
+<li>US Department of Energy, <a href="https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers">report on data-center electricity demand</a> (Lawrence Berkeley National Laboratory, 2024).</li>
+<li>Shehabi and colleagues, <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf">2024 United States Data Center Energy Usage Report</a> (Lawrence Berkeley National Laboratory, 2024; water figures on p. 55).</li>
+<li>US EPA, <a href="https://www.epa.gov/egrid/summary-data">eGRID summary data</a> (eGRID2023).</li>
+<li>Google, <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference">Measuring the environmental impact of AI inference</a> (2025).</li>
+<li>Li, Yang, Islam and Ren, <a href="https://arxiv.org/abs/2304.03271">Making AI less “thirsty”</a> (arXiv, version 5, 2025).</li>
+<li>Luccioni, Jernite and Strubell, <a href="https://arxiv.org/html/2311.16863v3">Power hungry processing</a> (FAccT 2024).</li>
+<li>Bai and colleagues, <a href="https://arxiv.org/abs/2604.22750">token use by coding agents</a> (arXiv preprint, 2026).</li>
+<li>Engman, <a href="https://conservancy.umn.edu/server/api/core/bitstreams/bbadc66b-f50f-4c35-abcc-d88bde024337/content">The energy consumption of fume hoods at the University of Minnesota Duluth</a> (UMD Sustainability, 2011), and Mills and Sartor, <a href="https://ideas.repec.org/a/eee/energy/v30y2005i10p1859-1864.html">Energy use and savings potential for laboratory fume hoods</a> (<em>Energy</em>, 2005).</li>
+<li>US Energy Information Administration, <a href="https://www.eia.gov/todayinenergy/detail.php?id=57321">space heating in older Midwest homes</a> (2023), and US EPA, <a href="https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references">Greenhouse Gas Equivalencies Calculator: calculations and references</a> (natural gas, vehicles).</li>
+<li>US Department of Energy, <a href="https://www.energy.gov/node/4310028">energy-efficient laboratory refrigerators and freezers</a>, and Our World in Data, <a href="https://ourworldindata.org/co2/country/united-states">CO2 emissions of the United States</a>.</li>
+<li>Poore and Nemecek (2018) via Our World in Data: <a href="https://ourworldindata.org/grapher/ghg-per-kg-poore">greenhouse gas emissions per kilogram of food</a> and <a href="https://ourworldindata.org/grapher/water-withdrawals-per-kg-poore">freshwater withdrawals per kilogram of food</a>.</li>
+<li>West and colleagues, <em>Science</em> 381:873 (2023), <a href="https://doi.org/10.1126/science.ade3535">doi:10.1126/science.ade3535</a>, summarized by the <a href="https://www.energy.cam.ac.uk/news/millions-carbon-credits-are-generated-overestimating-forest-preservation">University of Cambridge</a>.</li>
+<li>Google Flights, <a href="https://www.google.com/travel/flights">per-flight emissions estimate</a>, Duluth to Los Angeles (250 to 350 kg CO2e one way, doubled for the return).</li>
+<li>Terrapass, <a href="https://terrapass.com/product/productindividuals-families/">carbon offsets for individuals and families</a>.</li>
+<li>Bonneville Environmental Foundation, <a href="https://www.b-e-f.org/wrc-fact-sheet/">Water Restoration Certificate fact sheet</a>.</li>
+<li>Elsworth and colleagues (Google), <a href="https://services.google.com/fh/files/misc/measuring_the_environmental_impact_of_delivering_ai_at_google_scale.pdf">Measuring the environmental impact of delivering AI at Google scale</a> (2025), and Google, <a href="https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf">2025 Environmental Report</a>.</li>
+<li>Altman, <a href="https://blog.samaltman.com/the-gentle-singularity">The gentle singularity</a> (2025).</li>
+<li>Mistral AI, <a href="https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai">Our contribution to a global environmental standard for AI</a> (2025).</li>
+<li>Mekonnen and Hoekstra, <a href="https://hess.copernicus.org/articles/15/1577/2011/">The green, blue and grey water footprint of crops and derived crop products</a> (<em>Hydrology and Earth System Sciences</em>, 2011), <a href="https://www.waterfootprint.org/resources/Report-48-WaterFootprint-AnimalProducts-Vol1.pdf">The green, blue and grey water footprint of farm animals and animal products</a> (UNESCO-IHE, 2010), and <a href="https://waterfootprint.org/media/downloads/Report50-NationalWaterFootprints-Vol1.pdf">National water footprint accounts</a> (UNESCO-IHE, 2011).</li>
+<li>Rushforth and Ruddell, <a href="https://hess.copernicus.org/articles/22/3007/2018/hess-22-3007-2018.html">A spatially detailed blue water footprint of the United States economy</a> (<em>Hydrology and Earth System Sciences</em>, 2018).</li>
+<li>US Geological Survey, <a href="https://pubs.usgs.gov/fs/2018/3035/fs20183035.pdf">Estimated use of water in the United States in 2015</a> (fact sheet, 2018), and US EPA WaterSense, <a href="https://www.epa.gov/watersense/fix-leak-week">Fix a Leak Week</a>.</li>
+<li>US EPA and International Institute for Sustainable Laboratories, <a href="https://www.epa.gov/system/files/documents/2022-06/ws-I2SL-Laboratory-Water-Efficiency-Guide.pdf">Laboratory water efficiency guide</a>; University of Alabama at Birmingham, <a href="https://www.uab.edu/sustainability/news/uab-green-labs-conserving-thousands-of-gallons-of-water">Green Labs: conserving thousands of gallons of water</a>; University of Iowa, <a href="https://sustainability.lab.uiowa.edu/initiatives/water-conservation">lab water conservation</a>.</li>
+<li>Clark, Horner and Harto, <a href="https://www.osti.gov/biblio/1395029-life-cycle-water-consumption-shale-gas-conventional-natural-gas">Life cycle water consumption for shale gas and conventional natural gas</a> (<em>Environmental Science and Technology</em>, 2013), and Water Calculator, <a href="https://watercalculator.org/footprint/the-water-footprint-of-energy/">The water footprint of energy</a>.</li>
+<li>US EPA, <a href="https://www.epa.gov/greatlakes/great-lakes-facts-and-figures">Great Lakes facts and figures</a>.</li>
+<li>KQDS Fox21, <a href="https://www.fox21online.com/news/local/google-presents-auar-draft-and-talks-water-usage-to-hermantown-city-council/article_707e9165-fb74-4cfe-97e8-27f1095b02be.html">Google presents AUAR draft and talks water usage to Hermantown City Council</a> (July 2026).</li>
+<li>Macknick, Newmark, Heath and Hallett, <a href="https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802">Operational water consumption and withdrawal factors for electricity generating technologies</a> (<em>Environmental Research Letters</em>, 2012); data from <a href="https://data.openei.org/files/390/summarywaterfactorsopenei.xlsx">OpenEI</a>.</li>
+<li>Our World in Data, <a href="https://github.com/owid/energy-data">energy dataset</a> (electricity data from Ember and the Energy Institute).</li>
+<li>Minnesota Statutes, <a href="https://www.revisor.mn.gov/statutes/cite/103G.271">section 103G.271</a> (water-use permits; subdivision 5b covers data centers, added in 2025).</li>
+</ul>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="specialized-plots-and-maps.html">specialized plots and maps</a></div>
+<div class="next"><a href="datasets.html">datasets</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#ai-and-climate">ai, climate and water</a></li>
+<li><a class="nav-link" href="#models-and-ai">models and AI</a></li>
+<li><a class="nav-link" href="#ai-use-impacts">AI use impacts</a></li>
+<li><a class="nav-link" href="#water-withdrawn-or-consumed">water: withdrawn or consumed</a></li>
+<li><a class="nav-link" href="#how-the-escape-rooms-are-built">how the escape rooms are built</a></li>
+<li><a class="nav-link" href="#escape-room-costs">escape room costs</a></li>
+<li><a class="nav-link" href="#offsets">offsets</a></li>
+<li><a class="nav-link" href="#the-bigger-picture">the bigger picture</a></li>
+<li><a class="nav-link" href="#why-i-think-the-escape-rooms-are-worth-it">why I think the escape rooms are worth it</a></li>
+<li>
+<a class="nav-link" href="#datasets-to-explore">datasets to explore</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#water-used-by-power-plants">water used by power plants</a></li>
+<li><a class="nav-link" href="#power-drawn-by-the-busta-lab-gpu">power drawn by the Busta lab GPU</a></li>
+<li><a class="nav-link" href="#the-footprint-of-foods">the footprint of foods</a></li>
+<li><a class="nav-link" href="#how-clean-is-each-countrys-electricity">how clean is each country’s electricity?</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#sources">sources</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/thebustalab/thebustalab.github.io/tree/master/integrated_bioanalytics/blob/main/index.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/thebustalab/thebustalab.github.io/tree/master/integrated_bioanalytics/edit/main/index.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="text-light mt-5" style="background-color:#004529;"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Integrated Bioanalytics</strong>" was written by Lucas Busta and members of the Busta lab. It was last built on 2026-12-01.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- Chapter-opening card: move the chapter title into the strip under the cover image (style.css). --><script>
+  document.querySelectorAll('.chapter-card .cc-title-slot').forEach(function (slot) {
+    var sec = slot.closest('.level1');
+    var h1 = sec && sec.querySelector(':scope > h1');
+    if (h1) slot.replaceWith(h1);
+  });
+</script><!-- Dark mode toggle handler --><script>
+  (function () {
+    var btn = document.getElementById('dark-mode-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    function syncIcon() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+    syncIcon();
+    btn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      if (dark) { root.removeAttribute('data-theme'); }
+      else { root.setAttribute('data-theme', 'dark'); }
+      try { localStorage.setItem('ib-theme', dark ? 'light' : 'dark'); } catch (e) {}
+      syncIcon();
+    });
+  })();
+</script>
+</body>
+</html>

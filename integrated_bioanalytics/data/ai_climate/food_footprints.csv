@@ -1,0 +1,39 @@
+food,origin,ghg_kg_co2e_per_kg,water_withdrawn_liters_per_kg,land_use_m2_per_kg
+Apples,plant,0.43,180.1,0.63
+Bananas,plant,0.86,114.5,1.93
+Barley,plant,1.18,17.1,1.11
+Beef (beef herd),animal,99.48,1451.2,326.21
+Beef (dairy herd),animal,33.3,2714.3,43.24
+Beet Sugar,plant,1.81,217.7,1.83
+Berries & Grapes,plant,1.53,419.6,2.41
+Brassicas,plant,0.51,119.4,0.55
+Cane Sugar,plant,3.2,620.1,2.04
+Cassava,plant,1.32,0,1.81
+Cheese,animal,23.88,5605.2,87.79
+Citrus Fruit,plant,0.39,82.7,0.86
+Coffee,plant,28.53,25.9,21.62
+Dark Chocolate,plant,46.65,540.6,68.96
+Eggs,animal,4.67,577.7,6.27
+Fish (farmed),animal,13.63,3691.3,8.41
+Groundnuts,plant,3.23,1852.3,9.11
+Lamb & Mutton,animal,39.72,1802.8,369.81
+Maize,plant,1.7,215.7,2.94
+Milk,animal,3.15,628.2,8.95
+Nuts,plant,0.43,4133.8,12.96
+Oatmeal,plant,2.48,482.4,7.6
+Onions & Leeks,plant,0.5,14.3,0.39
+Other Fruit,plant,1.05,153.5,0.89
+Other Pulses,plant,1.79,435.7,15.57
+Other Vegetables,plant,0.53,102.5,0.38
+Peas,plant,0.98,396.6,7.46
+Pig Meat,animal,12.31,1795.8,17.36
+Potatoes,plant,0.46,59.1,0.88
+Poultry Meat,animal,9.87,660,12.22
+Prawns (farmed),animal,26.87,3515.4,2.97
+Rice,plant,4.45,2248.4,2.8
+Root Vegetables,plant,0.43,28.4,0.33
+Soy milk,plant,0.98,27.8,0.66
+Tofu,plant,3.16,148.6,3.52
+Tomatoes,plant,2.09,369.8,0.8
+Wheat & Rye,plant,1.57,647.5,3.85
+Wine,plant,1.79,78.9,1.78
