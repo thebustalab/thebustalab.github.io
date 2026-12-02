@@ -466,23 +466,40 @@ Plain files on GitHub Pages, no game server. A JavaScript player shows the rooms
 <div id="water-used-by-power-plants" class="section level3 unnumbered">
 <h3>water used by power plants<a class="anchor" aria-label="anchor" href="#water-used-by-power-plants"><i class="fas fa-link"></i></a>
 </h3>
-<div class="inline-figure"><img class="ds-thumb" src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_power_plant_water.png" alt="Bar chart of the number of published water estimates for each type of power plant" style="float:right;width:240px;max-width:45%;margin:0 0 .6em 1em;"></div>
-<p><a href="/integrated_bioanalytics/data/ai_climate/power_plant_water.csv" download="power_plant_water.csv">Download power_plant_water.csv</a></p>
+<div style="display:flex;gap:16px;align-items:flex-start;max-width:640px;margin:10px 0 14px;">
+<a href="/integrated_bioanalytics/data/ai_climate/power_plant_water.csv" download="power_plant_water.csv" style="flex:none;"><img src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_power_plant_water.png" alt="Bar chart of the number of published water estimates for each type of power plant" style="width:180px;height:120px;object-fit:contain;border-radius:10px;display:block;border:1px solid rgba(128,128,128,.35);"></a>
+<div>
+<a href="/integrated_bioanalytics/data/ai_climate/power_plant_water.csv" download="power_plant_water.csv" style="font-weight:700;font-size:17px;color:inherit;text-decoration:none;">power_plant_water.csv</a>
+<div style="opacity:.65;font-size:13px;margin-top:2px;">
+Download the CSV · dataset to explore
+</div>
+<div style="margin-top:8px;font-size:13px;line-height:1.4;">
+Water withdrawn and consumed per megawatt-hour, by fuel and cooling system (NREL)
+</div>
+</div>
+</div>
 <p>Each row is one published estimate of the water a type of power plant uses per megawatt-hour of electricity, compiled by the National Renewable Energy Laboratory (Macknick and colleagues, 2012). <code>measure</code> says whether the value is water <strong>withdrawn</strong> or water <strong>consumed</strong>; <code>fuel</code>, <code>technology</code> and <code>cooling_system</code> describe the plant; <code>study</code> names the original source.</p>
 <ol style="list-style-type: decimal">
 <li>Add a column converting <code>gallons_per_MWh</code> to liters per kilowatt-hour (1 gallon = 3.785 liters; 1 MWh = 1,000 kWh). Using only the consumption rows, which fuel has the highest median water consumption per kWh, and which two have almost none?</li>
 <li>Compare once-through and recirculating cooling twice: once for water withdrawn and once for water consumed. Plot each comparison, choose an appropriate test, and describe what happens. How does this explain why a power plant can return most of the water it takes in?</li>
 <li>Using only the consumption rows, compare consumption among the dry, hybrid, once-through, pond and recirculating cooling systems with a post hoc test. Which cooling system differs from the most others?</li>
 </ol>
-<div style="clear:both">
-
-</div>
 </div>
 <div id="power-drawn-by-the-busta-lab-gpu" class="section level3 unnumbered">
 <h3>power drawn by the Busta lab GPU<a class="anchor" aria-label="anchor" href="#power-drawn-by-the-busta-lab-gpu"><i class="fas fa-link"></i></a>
 </h3>
-<div class="inline-figure"><img class="ds-thumb" src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_lab_gpu_power.png" alt="Line chart of the lab GPU's power over a 2.5-minute excerpt" style="float:right;width:240px;max-width:45%;margin:0 0 .6em 1em;"></div>
-<p><a href="/integrated_bioanalytics/data/ai_climate/lab_gpu_power.csv" download="lab_gpu_power.csv">Download lab_gpu_power.csv</a></p>
+<div style="display:flex;gap:16px;align-items:flex-start;max-width:640px;margin:10px 0 14px;">
+<a href="/integrated_bioanalytics/data/ai_climate/lab_gpu_power.csv" download="lab_gpu_power.csv" style="flex:none;"><img src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_lab_gpu_power.png" alt="Line chart of the lab GPU's power over a 2.5-minute excerpt" style="width:180px;height:120px;object-fit:contain;border-radius:10px;display:block;border:1px solid rgba(128,128,128,.35);"></a>
+<div>
+<a href="/integrated_bioanalytics/data/ai_climate/lab_gpu_power.csv" download="lab_gpu_power.csv" style="font-weight:700;font-size:17px;color:inherit;text-decoration:none;">lab_gpu_power.csv</a>
+<div style="opacity:.65;font-size:13px;margin-top:2px;">
+Download the CSV · dataset to explore
+</div>
+<div style="margin-top:8px;font-size:13px;line-height:1.4;">
+Power drawn by the Busta lab’s GPU during escape-room video rendering
+</div>
+</div>
+</div>
 <p>Readings logged about every 10 seconds from the graphics processor (GPU) in the lab’s DGX computer on November 20, 2026, during the video rendering used to build the escape rooms: the power the GPU alone drew (<code>gpu_power_watts</code>; the whole computer draws more) and how busy it was (<code>gpu_utilization_percent</code>).</p>
 <ol style="list-style-type: decimal">
 <li>Plot power against time. How long does the record cover, and how many distinct states does the GPU appear to switch between?</li>
@@ -490,15 +507,22 @@ Plain files on GitHub Pages, no game server. A JavaScript player shows the rooms
 <li>Build a linear regression of power on utilization. How many watts does each extra percentage point of utilization cost, and what power does the model predict at 100%? Looking at your plot from question 1, what is unusual about the spread of the predictor here?</li>
 <li>Treat each reading as lasting 10 seconds and add up the energy used over the whole record, in watt-hours. Using the northern Minnesota grid factor from this chapter (0.42 kg CO2e per kWh), how many grams of CO2e is that?</li>
 </ol>
-<div style="clear:both">
-
-</div>
 </div>
 <div id="the-footprint-of-foods" class="section level3 unnumbered">
 <h3>the footprint of foods<a class="anchor" aria-label="anchor" href="#the-footprint-of-foods"><i class="fas fa-link"></i></a>
 </h3>
-<div class="inline-figure"><img class="ds-thumb" src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_food_footprints.png" alt="Bar chart of water withdrawn per kilogram for six fruits and vegetables" style="float:right;width:240px;max-width:45%;margin:0 0 .6em 1em;"></div>
-<p><a href="/integrated_bioanalytics/data/ai_climate/food_footprints.csv" download="food_footprints.csv">Download food_footprints.csv</a></p>
+<div style="display:flex;gap:16px;align-items:flex-start;max-width:640px;margin:10px 0 14px;">
+<a href="/integrated_bioanalytics/data/ai_climate/food_footprints.csv" download="food_footprints.csv" style="flex:none;"><img src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_food_footprints.png" alt="Bar chart of water withdrawn per kilogram for six fruits and vegetables" style="width:180px;height:120px;object-fit:contain;border-radius:10px;display:block;border:1px solid rgba(128,128,128,.35);"></a>
+<div>
+<a href="/integrated_bioanalytics/data/ai_climate/food_footprints.csv" download="food_footprints.csv" style="font-weight:700;font-size:17px;color:inherit;text-decoration:none;">food_footprints.csv</a>
+<div style="opacity:.65;font-size:13px;margin-top:2px;">
+Download the CSV · dataset to explore
+</div>
+<div style="margin-top:8px;font-size:13px;line-height:1.4;">
+Emissions, water and land per kilogram for 38 foods (Poore and Nemecek, 2018)
+</div>
+</div>
+</div>
 <p>Greenhouse gas emissions, freshwater withdrawals and land use per kilogram of 38 foods, from the global meta-analysis of Poore and Nemecek (2018), as published by Our World in Data. <code>origin</code> marks foods from animals and from plants.</p>
 <ol style="list-style-type: decimal">
 <li>Which five foods have the highest greenhouse gas emissions per kilogram? How many times higher is beef from beef herds than tofu?</li>
@@ -506,15 +530,22 @@ Plain files on GitHub Pages, no game server. A JavaScript player shows the rooms
 <li>Footprints span several orders of magnitude, so take the log10 of all three. One food has a withdrawal of zero: which one, why might that be, and what does it do to a logarithm? After removing it, build two regressions: log water withdrawn on log emissions, and log land use on log emissions. Which footprint tracks emissions more closely?</li>
 <li>Run a PCA on the three log-transformed footprints. What do the loadings say Dim_1 represents? Which plant foods sit among the animal foods on Dim_1, and which food stands out on Dim_2?</li>
 </ol>
-<div style="clear:both">
-
-</div>
 </div>
 <div id="how-clean-is-each-countrys-electricity" class="section level3 unnumbered">
 <h3>how clean is each country’s electricity?<a class="anchor" aria-label="anchor" href="#how-clean-is-each-countrys-electricity"><i class="fas fa-link"></i></a>
 </h3>
-<div class="inline-figure"><img class="ds-thumb" src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_electricity_mix.png" alt="Stacked area chart of Denmark's electricity sources from 2000 to 2024" style="float:right;width:240px;max-width:45%;margin:0 0 .6em 1em;"></div>
-<p><a href="/integrated_bioanalytics/data/ai_climate/electricity_mix.csv" download="electricity_mix.csv">Download electricity_mix.csv</a></p>
+<div style="display:flex;gap:16px;align-items:flex-start;max-width:640px;margin:10px 0 14px;">
+<a href="/integrated_bioanalytics/data/ai_climate/electricity_mix.csv" download="electricity_mix.csv" style="flex:none;"><img src="https://thebustalab.github.io/integrated_bioanalytics/images/ai_climate_ds_electricity_mix.png" alt="Stacked area chart of Denmark's electricity sources from 2000 to 2024" style="width:180px;height:120px;object-fit:contain;border-radius:10px;display:block;border:1px solid rgba(128,128,128,.35);"></a>
+<div>
+<a href="/integrated_bioanalytics/data/ai_climate/electricity_mix.csv" download="electricity_mix.csv" style="font-weight:700;font-size:17px;color:inherit;text-decoration:none;">electricity_mix.csv</a>
+<div style="opacity:.65;font-size:13px;margin-top:2px;">
+Download the CSV · dataset to explore
+</div>
+<div style="margin-top:8px;font-size:13px;line-height:1.4;">
+Carbon intensity and energy sources by country, 2000 to 2024 (Our World in Data)
+</div>
+</div>
+</div>
 <p>For each country and year from 2000 to 2024 (countries generating at least 1 terawatt-hour a year), the carbon intensity of its electricity in grams of CO2e per kWh, its electricity use per person, its total generation, and the percentage of its electricity from each source, compiled by Our World in Data from the Ember and Energy Institute datasets.</p>
 <ol style="list-style-type: decimal">
 <li>Filter to 2024. Which five countries have the cleanest and the dirtiest electricity? Where does the United States rank?</li>
@@ -522,9 +553,6 @@ Plain files on GitHub Pages, no game server. A JavaScript player shows the rooms
 <li>Using the 2024 rows, build a regression of carbon intensity on <code>coal_percent</code> alone, then on <code>coal_percent</code>, <code>gas_percent</code> and <code>oil_percent</code> together. How does r-squared change, and why does coal alone explain so little? (Hint: look at the countries with low coal but high carbon intensity.)</li>
 <li>Use the three-predictor model to predict the carbon intensity of each country from its mix. How close is the prediction for the United States, and what does each coefficient mean in grams of CO2e per kWh?</li>
 </ol>
-<div style="clear:both">
-
-</div>
 <hr>
 </div>
 </div>
